@@ -380,10 +380,10 @@ body:has(dialog[open]) :is(.ribbon div, .plant *) {
     z-index: 30;
     pointer-events: none;
     transform-origin: left;
-    animation: page-pass 0.46s var(--settle) both;
+    animation: page-pass var(--reveal) var(--settle) both;
   }
   main > .intro {
-    animation: fade 0.28s ease-out;
+    animation: fade var(--control) ease-out;
   }
   .joinbox.arrive .mixer-needle {
     transform-origin: 286px 50px;
@@ -399,7 +399,7 @@ body:has(dialog[open]) :is(.ribbon div, .plant *) {
   .filmstrip button,
   .id-head {
     transition:
-      transform 0.3s var(--settle),
+      transform var(--control) var(--settle),
       opacity 0.2s,
       background-color 0.2s,
       color 0.2s;

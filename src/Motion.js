@@ -28,7 +28,7 @@ export function PageMotion() {
       { rootMargin: "0px 0px 20px" },
     );
     const targets = document.querySelectorAll(
-      "main :is(.tiles > .card, .tile, .portraits > .card, .heading, .joinbox, .metrics > a, form.card, .section > .split, .batch > h2, .edition-feature, .society-story .split, .edition-index, .lab)",
+      "main :is(.tiles > .card, .tile, .portraits > .card, .heading, .joinbox, .metrics > a, form.card, .section > .split, .batch > h2, .edition-feature, .society-story .split, .edition-index, .lab, .edition-links, .story-cover, .contact-address)",
     );
     targets.forEach((node) => observer.observe(node));
     return () => {

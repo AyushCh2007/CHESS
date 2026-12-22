@@ -16,6 +16,37 @@ import alumni from "./data/alumni.json";
 import faculty from "./data/faculty.json";
 import stories from "./data/stories.json";
 import talks from "./data/talks.json";
+// Use the full frame when a pre-cropped thumbnail would cut off a face.
+const portraits = {
+  "Monish .jpeg": "50% 64%",
+  "Sagnik.jpg": "50% 26%",
+  "Shrestha.png": "50% 0%",
+  "SN.jpg": "50% 50%",
+  "ryt.jpg": "50% 0%",
+  "pandey.jpg": "50% 0%",
+  "samr.jpg": "50% 0%",
+  "SSah.jpg": "50% 0%",
+  "AJaiswal.jpg": "50% 0%",
+  "AKrishna.jpg": "50% 7%",
+  "Dkher.jpg": "50% 56%",
+  "PMistri.jpg": "50% 40%",
+  "BSana.jpg": "50% 12%",
+  "ATiwari.jpeg": "50% 45%",
+  "PDutta.jpg": "50% 52%",
+  "RKumar.jpg": "50% 0%",
+  "IMG_20251111_145449 - Vamsi Alla.jpg": "50% 0%",
+  "IMG_20241215_112108 - Yoshitha Reddy.jpg": "50% 31%",
+};
+function Portrait({ person, alt = "" }) {
+  const focal = portraits[person.image];
+  return (
+    <Photo
+      file={focal ? person.image : person.thumbnail || person.image}
+      style={{ objectPosition: person.focalPoint || focal || "50% 25%" }}
+      alt={alt}
+    />
+  );
+}
 const byAuthor = new Map(stories.map((s) => [s.name, s]));
 const byGuest = new Map(talks.map((t) => [t.guest, t]));
 const leads = [
@@ -159,7 +190,7 @@ export default function People({ page }) {
               .filter((p) => leads.includes(p.role))
               .map((p) => (
                 <a key={p.name} href={"#person-" + slug(p.name)}>
-                  <Photo file={p.thumbnail || p.image} alt="" />
+                  <Portrait person={p} />
                   <small>{p.role}</small>
                   <strong>{p.name} ↘</strong>
                 </a>
@@ -230,11 +261,7 @@ export default function People({ page }) {
                         aria-label={"View portrait of " + p.name}
                         onClick={() => select(results.indexOf(p))}
                       >
-                        <Photo
-                          style={{ objectPosition: p.focalPoint || "50% 25%" }}
-                          file={p.thumbnail || p.image}
-                          alt={p.name}
-                        />
+                        <Portrait person={p} alt={p.name} />
                         <span className="expand">
                           <Icon name="expand" size={16} />
                         </span>

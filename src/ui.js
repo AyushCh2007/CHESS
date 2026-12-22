@@ -222,7 +222,10 @@ export function Viewer({ items, index, onClose, onSelect, filmstrip = false }) {
           if (e.key === "ArrowDown") box.scrollTop += 80;
           return;
         }
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        if (
+          items.length > 1 &&
+          (e.key === "ArrowLeft" || e.key === "ArrowRight")
+        ) {
           e.preventDefault();
           const delta = e.key === "ArrowLeft" ? -1 : 1;
           if (strip.current?.contains(e.target))
@@ -235,7 +238,12 @@ export function Viewer({ items, index, onClose, onSelect, filmstrip = false }) {
     >
       <div className="viewer">
         <div className="viewerbar">
-          <strong aria-live="polite">{title}</strong>
+          <strong aria-live="polite" aria-atomic="true">
+            {title}
+            <span className="sr-only">
+              , {index + 1} of {items.length}
+            </span>
+          </strong>
           <button className="round" aria-label="Close" onClick={onClose}>
             <Icon name="x" />
           </button>
@@ -244,11 +252,20 @@ export function Viewer({ items, index, onClose, onSelect, filmstrip = false }) {
           className={"viewimg " + (zoom ? "zoom" : "")}
           ref={imageBox}
           aria-label="Toggle zoom"
+          aria-describedby="viewer-help"
           aria-pressed={zoom}
           {...swipe}
         >
           <Photo slide priority file={file} alt={title} />
         </button>
+        <span className="sr-only" id="viewer-help">
+          {zoom
+            ? "Use the arrow keys to move around the enlarged image."
+            : (items.length > 1
+                ? "Use Left and Right to change images. "
+                : "") + "Press Enter to zoom."}{" "}
+          Press Escape to close.
+        </span>
         {filmstrip && (
           <div
             ref={strip}
@@ -274,16 +291,20 @@ export function Viewer({ items, index, onClose, onSelect, filmstrip = false }) {
           </div>
         )}
         <div className="viewerbar">
-          <button
-            className="round"
-            aria-label="Previous"
-            onClick={() => move(-1)}
-          >
-            <Icon name="arrow-left" />
-          </button>
-          <span>
-            {index + 1} / {items.length}
-          </span>
+          {items.length > 1 && (
+            <>
+              <button
+                className="round"
+                aria-label="Previous"
+                onClick={() => move(-1)}
+              >
+                <Icon name="arrow-left" />
+              </button>
+              <span>
+                {index + 1} / {items.length}
+              </span>
+            </>
+          )}
           <button
             className="zoom-control"
             onClick={() => {
@@ -294,9 +315,11 @@ export function Viewer({ items, index, onClose, onSelect, filmstrip = false }) {
           >
             {zoom ? "Fit image" : "Zoom in"}
           </button>
-          <button className="round" aria-label="Next" onClick={() => move(1)}>
-            <Icon name="arrow-right" />
-          </button>
+          {items.length > 1 && (
+            <button className="round" aria-label="Next" onClick={() => move(1)}>
+              <Icon name="arrow-right" />
+            </button>
+          )}
         </div>
       </div>
     </dialog>

@@ -1,6 +1,6 @@
 import { EditionIndex, FestivalRecap, themes } from "./Festival";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   Photo,
   Viewer,
@@ -13,6 +13,63 @@ import {
 } from "./ui";
 import archive from "./data/events.json";
 import { Upcoming } from "./Upcoming";
+const editions = archive.filter((item) => item.image);
+function EditionLinks({ edition, end = false }) {
+  return (
+    <nav
+      className={"edition-links" + (end ? " edition-end" : "")}
+      aria-label={end ? "Continue exploring ChemKriti" : "Festival editions"}
+    >
+      {end ? (
+        <Link className="archive-home" to="/chemkriti">
+          All editions ↑
+        </Link>
+      ) : (
+        <strong>
+          ChemKriti <span>Archive</span>
+        </strong>
+      )}
+      {editions
+        .filter((e) => !end || e !== edition)
+        .map((e) => (
+          <Link
+            key={e.id}
+            to={"/chemkriti" + e.id}
+            aria-current={edition === e ? "page" : undefined}
+          >
+            <b>{e.id}</b>
+            <span>{e.items.length} events</span>
+          </Link>
+        ))}
+    </nav>
+  );
+}
+function FestivalPoster({ edition }) {
+  const [open, setOpen] = useState(false);
+  const title = "ChemKriti " + edition.id + " poster";
+  return (
+    <div className="archive-print">
+      <button
+        aria-haspopup="dialog"
+        aria-label={"Enlarge " + title}
+        onClick={() => setOpen(true)}
+      >
+        <Photo priority file={edition.image} alt={title} />
+        <span>
+          <Icon name="expand" size={17} /> Enlarge poster
+        </span>
+      </button>
+      {open && (
+        <Viewer
+          items={[[edition.image, title]]}
+          index={0}
+          onClose={() => setOpen(false)}
+          onSelect={() => {}}
+        />
+      )}
+    </div>
+  );
+}
 const tabs = {
   "/events": "All events",
   "/chemkriti": "ChemKriti",
@@ -133,6 +190,14 @@ function ArchiveSearch({ filters }) {
   );
 }
 export default function Events({ page }) {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === "#opening" || hash === "#programme") {
+      const section = document.getElementById(hash.slice(1));
+      section?.scrollIntoView({ block: "start" });
+      section?.focus({ preventScroll: true });
+    }
+  }, [hash, page]);
   const index = page === "events";
   const filters = useFilter(
     index ? ["ChemKriti", ...categories] : page === "more" ? categories : [],
@@ -171,17 +236,7 @@ export default function Events({ page }) {
             {index && <ArchiveSearch filters={filters} />}
           </>
         )}
-        {fest && edition && (
-          <Tabs
-            items={{
-              "/chemkriti2025": "2025",
-              "/chemkriti2022": "2022",
-              "/chemkriti2021": "2021",
-            }}
-            label="Festival editions"
-            active={"/" + page}
-          />
-        )}
+        {fest && <EditionLinks edition={edition} />}
         {!edition && !searching && (
           <>
             <Heading title={fest ? "Festival editions" : "Event highlights"} />
@@ -219,17 +274,7 @@ export default function Events({ page }) {
                       <p>{edition.description}</p>
                     </details>
                   </div>
-                  <a
-                    href={
-                      "/media/" + encodeURIComponent(edition.image) + ".webp"
-                    }
-                  >
-                    <Photo
-                      priority
-                      file={edition.image}
-                      alt={intro + " poster"}
-                    />
-                  </a>
+                  <FestivalPoster edition={edition} />
                 </div>
                 {edition.id === "2025" && (
                   <a
@@ -241,20 +286,30 @@ export default function Events({ page }) {
                 )}
                 {edition.id === "2022" && (
                   <>
-                    <h2 id="opening">Inauguration ceremony</h2>
+                    <h2 id="opening" tabIndex={-1}>
+                      Inauguration ceremony
+                    </h2>
                     <p>
                       Speeches by the General Secretary, faculty advisors Dr.
                       Abhiram Hens and Dr. Gopinath Haldar, and Dr. Sandip Kumar
                       Lahiri opened ChemKriti ’22. Spic Macay gave a musical
                       performance and attendees were served refreshments.
                     </p>
-                    <div className="split">
-                      <Photo file="INAUGURATION_1.PNG" alt="Inauguration" />
-                      <Photo file="INAUGURATION_2.PNG" alt="Opening ceremony" />
+                    <div className="split ceremony-photos">
+                      <Photo
+                        responsive
+                        file="INAUGURATION_1.PNG"
+                        alt="Students performing at the ChemKriti 2022 inauguration"
+                      />
+                      <Photo
+                        responsive
+                        file="INAUGURATION_2.PNG"
+                        alt="Opening ceremony in the Main Academic Building"
+                      />
                     </div>
                   </>
                 )}
-                <div id="programme">
+                <div id="programme" tabIndex={-1}>
                   <Heading
                     label="Original announcements"
                     title="Festival programme"
@@ -270,6 +325,7 @@ export default function Events({ page }) {
               ) : (
                 <WorkshopArchive items={items} />
               ))}
+            {fest && <EditionLinks edition={edition} end />}
           </>
         )}
       </section>

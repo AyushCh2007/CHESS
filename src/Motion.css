@@ -1,6 +1,10 @@
 /* Printed photo surfaces. Dot screens stay off the centre of the image,
    the full-screen viewer, the infographics and event artwork. */
 :root {
+  --quick: 180ms;
+  --control: 240ms;
+  --reveal: 380ms;
+  --feature: 560ms;
   --spring: cubic-bezier(0.22, 1.35, 0.36, 1);
   --settle: cubic-bezier(0.2, 0.72, 0.18, 1);
 }
@@ -19,7 +23,7 @@
 .print img,
 .tile img,
 .split > img {
-  filter: contrast(1.09) saturate(1.13);
+  filter: contrast(1.05) saturate(1.06);
 }
 .heroimg::after,
 .print::after,
@@ -75,7 +79,7 @@
 }
 .portrait img {
   aspect-ratio: 1;
-  filter: saturate(0.84) contrast(1.1);
+  filter: saturate(0.97) contrast(1.04);
 }
 .portrait .expand,
 .poster span {
@@ -203,7 +207,7 @@ dialog::backdrop {
   .pitch > p,
   .pitch .actions,
   .frame {
-    animation: enter 0.42s var(--settle) var(--delay, 0ms) backwards;
+    animation: enter var(--reveal) var(--settle) var(--delay, 0ms) backwards;
   }
   .arrive:focus-within {
     animation: none;
@@ -221,7 +225,7 @@ dialog::backdrop {
   .mast span,
   .intro .kicker,
   .photo-number {
-    animation: stamp 0.36s var(--spring) backwards;
+    animation: stamp var(--reveal) var(--spring) backwards;
   }
   .mast span + span {
     animation-delay: 90ms;
@@ -234,17 +238,17 @@ dialog::backdrop {
   }
   .sub,
   .mainnav.mobile {
-    animation: drop 0.2s var(--settle);
+    animation: drop var(--quick) var(--settle);
   }
   .viewer {
-    animation: print-in 0.34s var(--settle);
+    animation: print-in var(--reveal) var(--settle);
   }
   .caption span,
   details[open] > :not(summary) {
-    animation: enter 0.26s var(--settle);
+    animation: enter var(--control) var(--settle);
   }
   dialog::backdrop {
-    animation: fade 0.2s ease-out;
+    animation: fade var(--quick) ease-out;
   }
   .navitem svg,
   .theme svg,
@@ -259,7 +263,7 @@ dialog::backdrop {
   .expand,
   .photo-number {
     transition:
-      transform 0.32s var(--spring),
+      transform var(--control) var(--spring),
       background-color 0.22s,
       box-shadow 0.22s;
   }
@@ -277,7 +281,7 @@ dialog::backdrop {
   .heroimg:after,
   .tile:after {
     transition:
-      transform 0.48s var(--settle),
+      transform var(--reveal) var(--settle),
       filter 0.35s ease,
       opacity 0.35s ease;
   }
@@ -294,7 +298,7 @@ dialog::backdrop {
   .posters .card {
     transition:
       box-shadow 0.22s,
-      transform 0.25s var(--settle);
+      transform var(--control) var(--settle);
   }
   :is(.filters label, form input, form textarea, select):focus-within {
     box-shadow: 5px 5px var(--cyan);
@@ -309,7 +313,7 @@ dialog::backdrop {
     background: var(--pink);
     transform-origin: left;
     transform: scaleX(0);
-    transition: transform 0.24s var(--settle);
+    transition: transform var(--control) var(--settle);
   }
 }
 @media (hover: hover) and (pointer: fine) {

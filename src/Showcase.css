@@ -370,7 +370,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 span {
-    animation: headline-in 0.55s var(--settle) backwards;
+    animation: headline-in var(--feature) var(--settle) backwards;
   }
   .hero h1 span:nth-child(2) {
     animation-delay: 80ms;
@@ -390,13 +390,13 @@
   }
   .hero .frame,
   .society-story .arrive > img {
-    animation: unmask-photo 0.66s var(--settle);
+    animation: unmask-photo var(--feature) var(--settle);
   }
   .hero .frame:focus-within {
     animation: none;
   }
   .edition-feature.arrive h3 {
-    animation: festival-ink 0.64s var(--settle);
+    animation: festival-ink var(--feature) var(--settle);
   }
   .edition-feature.arrive .ribbon div {
     animation: ribbon-run 34s linear infinite;

@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff08b">
+<meta name="theme-color" content="#22232c">
+<script>
+  try {
+    if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+  } catch {}
+</script>
 <meta name="description" content="Explore ChESS, the Chemical Engineering Students’ Society of NIT Durgapur. Find ChemKriti events, student teams, alumni talks and placement experiences.">
 <meta property="og:title" content="ChESS • NIT Durgapur">
 <meta property="og:image" content="/media/main3.jpg.webp">

@@ -16,8 +16,9 @@ import {
   useLocation,
   useNavigationType,
 } from "react-router-dom";
-import { Icon, Action, Photo, email, socials, NotFound } from "./ui";
+import { Icon, Action, Photo, socials, NotFound } from "./ui";
 import Home from "./Home";
+import Footer, { returnToTop } from "./Footer";
 import { recruitmentOpen } from "./Upcoming";
 import updates from "./data/updates.json";
 import "./App.css";
@@ -28,6 +29,7 @@ import "./Plant.css";
 import "./Finishing.css";
 import "./Navigation.css";
 import "./CommunityDesign.css";
+import "./Polish.css";
 import PlantNavigation from "./PlantNavigation";
 const People = lazy(() => import("./People"));
 const Events = lazy(() => import("./Events"));
@@ -77,12 +79,18 @@ function Brand() {
 function Header({ path }) {
   const [mobile, toggle] = useState(false),
     [open, set] = useState(""),
-    [dark, theme] = useState(() => localStorage.getItem("theme") === "dark");
+    [dark, theme] = useState(
+      () => document.documentElement.dataset.theme === "dark",
+    );
   const header = useRef(),
     hamburger = useRef();
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("theme", dark ? "dark" : "light");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Theme switching still works when the browser blocks persistent storage.
+    }
   }, [dark]);
   function close() {
     toggle(false);
@@ -175,6 +183,7 @@ function Header({ path }) {
                 <button
                   className={"navitem " + (current ? "current" : "")}
                   aria-expanded={open === name}
+                  aria-current={current ? "true" : undefined}
                   aria-controls={open === name ? "submenu-" + name : undefined}
                   onClick={() => set(open === name ? "" : name)}
                 >
@@ -250,62 +259,6 @@ function Header({ path }) {
     </header>
   );
 }
-function Footer() {
-  return (
-    <footer>
-      <div className="wrap">
-        <div className="footgrid">
-          <div>
-            <Brand />
-            <p>
-              Chemical Engineering Students’ Society
-              <br />
-              National Institute of Technology Durgapur
-              <br />
-              West Bengal, India
-            </p>
-          </div>
-          {Object.entries({
-            Explore: {
-              About: "/about",
-              Events: "/events",
-              Gallery: "/gallery",
-              Resources: "/resources",
-            },
-            Community: {
-              Team: "/member",
-              Alumni: "/alumni",
-              Faculty: "/faculty",
-              [recruitmentOpen() ? "Apply to ChESS" : "Membership"]: "/join",
-            },
-          }).map(([t, list]) => (
-            <div key={t}>
-              <h3>{t}</h3>
-              {Object.entries(list).map(([label, url]) => (
-                <Link key={label} to={url}>
-                  {label}
-                </Link>
-              ))}
-            </div>
-          ))}
-          <div>
-            <h3>Get in touch</h3>
-            <a href={"mailto:" + email}>{email}</a>
-            {Object.entries(socials).map(([name, url]) => (
-              <a key={url} href={url}>
-                {name} ↗
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="copy">
-          © {new Date().getFullYear()} ChESS, NIT Durgapur{" "}
-          <Link to="/contact">Contact & updates</Link>
-        </div>
-      </div>
-    </footer>
-  );
-}
 function BackToTop() {
   const [visible, show] = useState(false);
   useEffect(() => {
@@ -326,18 +279,7 @@ function BackToTop() {
         className="back-top"
         aria-label="Back to top"
         title="Back to top"
-        onClick={() => {
-          document
-            .querySelector("header .brand")
-            ?.focus({ preventScroll: true });
-          window.scrollTo({
-            top: 0,
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-              .matches
-              ? "instant"
-              : "smooth",
-          });
-        }}
+        onClick={returnToTop}
       >
         <Icon name="arrow-left" size={22} />
       </button>

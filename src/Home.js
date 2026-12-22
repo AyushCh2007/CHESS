@@ -60,8 +60,16 @@ function Hero() {
           aria-label="Campus photographs"
           role="region"
           onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") step(-1);
-            if (e.key === "ArrowRight") step(1);
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            const delta = e.key === "ArrowLeft" ? -1 : 1;
+            if (e.target.closest(".dots")) {
+              const buttons = e.currentTarget.querySelectorAll(".dots button");
+              buttons[
+                (position + delta + slides.length) % slides.length
+              ]?.focus({ preventScroll: true });
+            }
+            step(delta);
           }}
         >
           <button
@@ -77,7 +85,12 @@ function Hero() {
           </button>
           <div className="slidebar">
             <strong className="caption" aria-live="polite">
-              <span key={title}>{title}</span>
+              <span key={title}>
+                {title}
+                <span className="sr-only">
+                  , {position + 1} of {slides.length}
+                </span>
+              </span>
             </strong>
             <div className="dots">
               {slides.map((s, i) => (
