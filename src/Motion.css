@@ -1,0 +1,501 @@
+/* Printed photo surfaces. Dot screens stay off the centre of the image,
+   the full-screen viewer, the infographics and event artwork. */
+:root {
+  --spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --settle: cubic-bezier(0.2, 0.72, 0.18, 1);
+}
+.heroimg,
+.print,
+.tile {
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--black);
+}
+.heroimg,
+.viewimg:not(.zoom) {
+  touch-action: pan-y pinch-zoom;
+}
+.heroimg img,
+.print img,
+.tile img,
+.split > img {
+  filter: contrast(1.09) saturate(1.13);
+}
+.heroimg::after,
+.print::after,
+.tile::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #08080b 1px, transparent 1.35px) 0 0 / 4px
+    4px;
+  mask-image: radial-gradient(ellipse at center, transparent 30%, #000 100%);
+  opacity: 0.32;
+}
+.heroimg,
+.slidebar {
+  min-width: 0;
+}
+.slidebar {
+  border-top: 3px solid var(--black);
+}
+.photo-number,
+.tile .tile-label,
+.expand,
+.poster span {
+  position: absolute;
+  z-index: 1;
+  color: var(--black);
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px var(--black);
+}
+.photo-number {
+  top: 16px;
+  left: 16px;
+  transform: rotate(-4deg);
+  font: 900 14px/1 var(--mono);
+  padding: 8px 11px;
+  letter-spacing: 0.05em;
+}
+.print {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-bottom: 2px solid var(--line);
+}
+.print img {
+  aspect-ratio: 1.65;
+}
+.portrait,
+.poster {
+  cursor: zoom-in;
+}
+.portrait img {
+  aspect-ratio: 1;
+  filter: saturate(0.84) contrast(1.1);
+}
+.portrait .expand,
+.poster span {
+  display: grid;
+  place-items: center;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px;
+  background: var(--cyan);
+}
+:nth-child(4n + 2) > .portrait .expand,
+.tile:nth-child(4n + 2) .tile-label {
+  background: var(--pink);
+}
+:nth-child(4n + 3) > .portrait .expand,
+.tile:nth-child(4n + 3) .tile-label {
+  background: var(--lime);
+}
+:nth-child(4n + 4) > .portrait .expand {
+  background: var(--yellow);
+}
+.tile:nth-child(4n + 4) .tile-label {
+  background: var(--cyan);
+}
+.tile .tile-label {
+  bottom: 16px;
+  left: 14px;
+  right: auto;
+  max-width: calc(100% - 30px);
+  padding: 7px 11px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.portrait:focus-visible,
+.poster:focus-visible,
+.viewimg:focus-visible {
+  outline-offset: -5px;
+}
+.viewerbar {
+  padding: 9px 12px;
+  background: var(--black);
+  font: 700 15px/1.4 var(--mono);
+}
+.viewer {
+  border: 2px solid var(--black);
+  background: #111;
+}
+dialog::backdrop {
+  background: rgba(8, 8, 10, 0.94);
+}
+.viewimg:not(.zoom) {
+  overflow: hidden;
+}
+.viewimg {
+  height: min(70dvh, calc(98dvh - 160px));
+}
+.slidebar .round,
+.viewerbar .round {
+  backdrop-filter: none;
+}
+.caption span {
+  display: block;
+}
+.hero em {
+  background: linear-gradient(var(--yellow), var(--yellow)) left bottom / 100%
+    0.23em no-repeat;
+}
+[data-theme="dark"] .hero em {
+  background-image: linear-gradient(#a94775, #a94775);
+}
+/* The scale of the photograph is independent of the size of its frame. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 0.89;
+    rotate: -4deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes draw {
+  from {
+    background-size: 0 0.23em;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -9px;
+  }
+}
+@keyframes print-in {
+  from {
+    opacity: 0.35;
+    scale: 1.035;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrive,
+  .intro h1,
+  .article > h1,
+  .hero h1,
+  .intro p,
+  .pitch > p,
+  .pitch .actions,
+  .frame {
+    animation: enter 0.42s var(--settle) var(--delay, 0ms) backwards;
+  }
+  .arrive:focus-within {
+    animation: none;
+  }
+  .intro p,
+  .pitch > p {
+    --delay: 70ms;
+  }
+  .pitch .actions {
+    --delay: 120ms;
+  }
+  .frame {
+    --delay: 85ms;
+  }
+  .mast span,
+  .intro .kicker,
+  .photo-number {
+    animation: stamp 0.36s var(--spring) backwards;
+  }
+  .mast span + span {
+    animation-delay: 90ms;
+  }
+  .photo-number {
+    animation-delay: 120ms;
+  }
+  .hero em {
+    animation: draw 0.48s var(--settle) 0.22s backwards;
+  }
+  .sub,
+  .mainnav.mobile {
+    animation: drop 0.2s var(--settle);
+  }
+  .viewer {
+    animation: print-in 0.34s var(--settle);
+  }
+  .caption span,
+  details[open] > :not(summary) {
+    animation: enter 0.26s var(--settle);
+  }
+  dialog::backdrop {
+    animation: fade 0.2s ease-out;
+  }
+  .navitem svg,
+  .theme svg,
+  .brand img,
+  .btn svg,
+  .card h3 svg,
+  .textlink svg,
+  .metrics .mark,
+  .equipment button svg,
+  .poster span,
+  .tile .tile-label,
+  .expand,
+  .photo-number {
+    transition:
+      transform 0.32s var(--spring),
+      background-color 0.22s,
+      box-shadow 0.22s;
+  }
+  .navitem[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  [data-theme="dark"] .theme svg {
+    transform: rotate(90deg);
+  }
+  .heroimg img,
+  .print img,
+  .tile img,
+  .poster img,
+  .print:after,
+  .heroimg:after,
+  .tile:after {
+    transition:
+      transform 0.48s var(--settle),
+      filter 0.35s ease,
+      opacity 0.35s ease;
+  }
+  .dots button:after {
+    transition:
+      width 0.28s var(--settle),
+      background-color 0.2s;
+  }
+  input,
+  select,
+  textarea,
+  .filters label,
+  .portraits .card,
+  .posters .card {
+    transition:
+      box-shadow 0.22s,
+      transform 0.25s var(--settle);
+  }
+  :is(.filters label, form input, form textarea, select):focus-within {
+    box-shadow: 5px 5px var(--cyan);
+  }
+  .navitem:not(.current):after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--pink);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.24s var(--settle);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .heroimg:hover img,
+  .print:hover img,
+  .features a:hover img,
+  .tile:hover img {
+    filter: none;
+    transform: scale(1.04);
+  }
+  .print:hover:after,
+  .features a:hover .print:after,
+  .tile:hover:after,
+  .heroimg:hover:after {
+    opacity: 0;
+  }
+  .navitem:hover {
+    text-decoration: none;
+  }
+  .navitem:hover:after,
+  .navitem[aria-expanded="true"]:after {
+    transform: scaleX(1);
+  }
+  .brand:hover img {
+    transform: rotate(-7deg);
+  }
+  .heroimg:hover .photo-number {
+    transform: rotate(0);
+    background: var(--lime);
+  }
+  .btn:hover svg,
+  .textlink:hover svg {
+    transform: translateX(4px);
+  }
+  .card:hover h3 svg,
+  .tools .btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .metrics a:hover .mark,
+  .equipment button:hover svg:first-child {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  .tile:hover .tile-label {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+  .poster:hover span,
+  .portrait:hover .expand {
+    transform: rotate(5deg) scale(1.1);
+    background: var(--yellow);
+  }
+  .posters .card:hover,
+  .portraits .card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px var(--black);
+  }
+  .dots button:hover:after {
+    background: var(--cyan);
+  }
+  .sub a:hover {
+    background: var(--yellow);
+    color: var(--black);
+    transform: translateX(2px);
+  }
+  .pitch .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px var(--black);
+  }
+}
+/* A press collapses the printed offset instead of leaving hover latched. */
+:is(.tools, .pitch, .equipment, .tabs, .metrics, .tiles, main, header, dialog)
+  :is(
+    .btn,
+    .round,
+    .tile,
+    a.card,
+    .equipment button,
+    .tabs a,
+    .metrics a
+  ):active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+  transition-duration: 70ms;
+}
+:is(.btn, .tabs a, .round, .equipment button):active {
+  background: var(--pink);
+  color: var(--black);
+}
+@media (pointer: coarse), (max-width: 800px) {
+  .tools .round,
+  .viewerbar .round,
+  .slidebar .round {
+    width: 44px;
+    height: 44px;
+  }
+  .tools .btn,
+  .tabs a,
+  .pitch .btn {
+    min-height: 44px;
+  }
+  .tabs a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .slidebar,
+  .viewerbar {
+    padding: 8px;
+    gap: 9px;
+  }
+  .slidebar .dots {
+    display: none;
+  }
+  .slidebar .caption {
+    margin-right: auto;
+  }
+  .photo-number {
+    top: 10px;
+    left: 10px;
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .portrait .expand {
+    bottom: 8px;
+    right: 8px;
+  }
+  .portrait .expand {
+    padding: 4px;
+  }
+  .mainnav.mobile {
+    max-height: calc(100dvh - 82px);
+    overscroll-behavior: contain;
+  }
+  .portrait:active img,
+  .heroimg:active img,
+  .tile:active img {
+    filter: none;
+  }
+  .mainnav.mobile a:active,
+  .mainnav.mobile button:active {
+    color: var(--black);
+    background: var(--yellow);
+  }
+}
+@media (max-width: 365px) {
+  .tools .round {
+    width: 39px;
+    height: 42px;
+  }
+  .brand img {
+    width: 28px;
+    height: 35px;
+  }
+  .brand small {
+    letter-spacing: 0;
+  }
+  .tools {
+    gap: 5px;
+  }
+  .frame {
+    aspect-ratio: 1.15;
+  }
+  .tools .btn {
+    padding: 0 5px;
+  }
+  .pitch .btn:first-child {
+    white-space: nowrap;
+  }
+  .pitch .btn:first-child svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroimg:hover img,
+  .print:hover img,
+  .features a:hover img,
+  .tile:hover img,
+  .brand:hover img,
+  .photo-number,
+  .metrics a:hover .mark,
+  .tile:hover .tile-label,
+  .btn:hover svg,
+  .card:hover h3 svg,
+  .textlink:hover svg,
+  .poster:hover span,
+  .portrait:hover .expand,
+  .equipment button:hover svg:first-child {
+    transform: none;
+  }
+}

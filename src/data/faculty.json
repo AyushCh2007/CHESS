@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Parimal Pal",
+    "role": "Professor (HAG)",
+    "email": "parimal.pal@che.nitdgp.ac.in",
+    "phone": "9434788105",
+    "image": "PP.jpg",
+    "thumbnail": "PP.jpg.portrait"
+  },
+  {
+    "name": "Kartik Chandra Ghanta",
+    "role": "Professor",
+    "email": "kartik.ghanta@che.nitdgp.ac.in",
+    "phone": "9434788020",
+    "image": "KCG.jpg"
+  },
+  {
+    "name": "Tamal Mandal",
+    "role": "Professor",
+    "email": "tamal.mandal@che.nitdgp.ac.in",
+    "phone": "9434788078",
+    "image": "TM.jpg"
+  },
+  {
+    "name": "Anup Kumar Sadhukhan",
+    "role": "Professor",
+    "email": "anupkumar.sadhukhan@che.nitdgp.ac.in",
+    "phone": "9434788048",
+    "image": "AKS.jpg"
+  },
+  {
+    "name": "Susmita Dutta",
+    "role": "Professor",
+    "email": "susmita.dutta@che.nitdgp.ac.in",
+    "phone": "9434788120",
+    "image": "SD.jpg"
+  },
+  {
+    "name": "Jaya Sikder",
+    "role": "Professor",
+    "email": "jaya.sikder@che.nitdgp.ac.in",
+    "phone": "9434788186",
+    "image": "JS.jpg",
+    "thumbnail": "JS.jpg.portrait"
+  },
+  {
+    "name": "Gopinath Halder",
+    "role": "Professor",
+    "email": "gopinath.halder@che.nitdgp.ac.in",
+    "phone": "9434788189",
+    "image": "GH.webp"
+  },
+  {
+    "name": "Mrinal Kanti Mandal",
+    "role": "Professor · Head of Department",
+    "email": "mrinalkanti.mandal@che.nitdgp.ac.in",
+    "phone": "9434788188",
+    "image": "MKM.jpg"
+  },
+  {
+    "name": "Debayan Das",
+    "role": "Assistant professor",
+    "email": "ddas.che@nitdgp.ac.in",
+    "phone": "placeholder",
+    "image": "DebayanDas.jpg"
+  },
+  {
+    "name": "Sandip Kumar Lahiri",
+    "role": "Associate Professor",
+    "email": "sandipkumar.lahiri@che.nitdgp.ac.in",
+    "phone": "9007659000",
+    "image": "SKL.jpg"
+  },
+  {
+    "name": "Swapan Paruya",
+    "role": "Associate Professor",
+    "email": "swapan.paruya@che.nitdgp.ac.in",
+    "phone": "9474404033",
+    "image": "SP.jpg"
+  },
+  {
+    "name": "Bimal Das",
+    "role": "Associate Professor",
+    "email": "bimal.das@che.nitdgp.ac.in",
+    "phone": "9434789023",
+    "image": "BD.jpg"
+  },
+  {
+    "name": "Bimal Kumar Mandal",
+    "role": "Archived faculty profile",
+    "email": "bk.mondal@che.nitdgp.ac.in",
+    "phone": "7699782330",
+    "image": "BKM.jpg"
+  },
+  {
+    "name": "Rajib Ghosh Chaudhuri",
+    "role": "Assistant Professor",
+    "email": "rajib.ghoshchaudhuri@che.nitdgp.ac.in",
+    "phone": "7596854649",
+    "image": "RGC.jpg"
+  },
+  {
+    "name": "Abhiram Hens",
+    "role": "Faculty advisor · Assistant professor",
+    "email": "abhiram.hens@che.nitdgp.ac.in",
+    "phone": "9434789040",
+    "image": "AH.jpg"
+  },
+  {
+    "name": "Manisha Bal",
+    "role": "Assistant professor",
+    "email": "manisha.bal@che.nitdgp.ac.in",
+    "phone": "8617469078",
+    "image": "MB.JPG"
+  }
+]

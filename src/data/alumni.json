@@ -1,0 +1,410 @@
+[
+  {
+    "group": "2020",
+    "name": "TT Sriram",
+    "role": "President (2019-20)",
+    "image": "TTS.jpg",
+    "thumbnail": "TTS.jpg.portrait"
+  },
+  {
+    "group": "2020",
+    "name": "Ritika Das",
+    "role": "Vice President (2019-20)",
+    "image": "R.jpg"
+  },
+  {
+    "group": "2020",
+    "name": "Naveen Kumar",
+    "role": "General Secretary (2019-20)",
+    "image": "NK1.jpg"
+  },
+  {
+    "group": "2020",
+    "name": "Tejaswi Shah",
+    "role": "Executive Member",
+    "image": "T.jpg",
+    "thumbnail": "T.jpg.portrait"
+  },
+  {
+    "group": "2020",
+    "name": "Aritra Karmakar",
+    "role": "Executive Member",
+    "image": "AK.jpg"
+  },
+  {
+    "group": "2020",
+    "name": "Rakesh Kumar Sisodiya",
+    "role": "Executive Member",
+    "image": "RK.jpg",
+    "thumbnail": "RK.jpg.portrait"
+  },
+  {
+    "group": "2020",
+    "name": "Subhadeepa Dey",
+    "role": "Executive Member",
+    "image": "SDE.jpg"
+  },
+  {
+    "group": "2021",
+    "name": "Debjit Goswami",
+    "role": "President (2020-21)",
+    "image": "DG.jpg"
+  },
+  {
+    "group": "2021",
+    "name": "Adil Hossain",
+    "role": "Vice President (2020-21)",
+    "image": "AHossain.jpg",
+    "thumbnail": "AHossain.jpg.portrait"
+  },
+  {
+    "group": "2021",
+    "name": "Harshit Anand",
+    "role": "General Secretary (2020-21)",
+    "image": "HA.jpg",
+    "thumbnail": "HA.jpg.portrait"
+  },
+  {
+    "group": "2021",
+    "name": "Boyina Venkata Akhil",
+    "role": "Executive Member",
+    "image": "AB.JPG"
+  },
+  {
+    "group": "2021",
+    "name": "Darpan Shyamkumar Agarwal",
+    "role": "Executive Member",
+    "image": "D.jpg"
+  },
+  {
+    "group": "2021",
+    "name": "Sucharita Pal",
+    "role": "Executive Member",
+    "image": "S.JPG"
+  },
+  {
+    "group": "2021",
+    "name": "Nishant Kumar",
+    "role": "Executive Member",
+    "image": "NK2.jpg"
+  },
+  {
+    "group": "2021",
+    "name": "Saurav Nag",
+    "role": "Executive Member",
+    "image": "SN.jpg",
+    "thumbnail": "SN.jpg.portrait"
+  },
+  {
+    "group": "2022",
+    "name": "Rhythm Aich",
+    "role": "President (2021-22)",
+    "image": "ryt.jpg"
+  },
+  {
+    "group": "2022",
+    "name": "Saumyajeet Mukherjee",
+    "role": "Vice President (2021-22)",
+    "image": "SM.jpg"
+  },
+  {
+    "group": "2022",
+    "name": "Sammanoy Mukherjee",
+    "role": "General Secretary (2021-22)",
+    "image": "samn.jpg"
+  },
+  {
+    "group": "2022",
+    "name": "Swagata Laxmi Sengupta",
+    "role": "Executive Member",
+    "image": "swagata.jpg"
+  },
+  {
+    "group": "2022",
+    "name": "Amar Kumar Pandey",
+    "role": "Executive Member",
+    "image": "pandey.jpg"
+  },
+  {
+    "group": "2022",
+    "name": "Samriddho Saha",
+    "role": "Executive Member",
+    "image": "samr.jpg"
+  },
+  {
+    "group": "2022",
+    "name": "BHV Prasad",
+    "role": "Executive Member",
+    "image": "rao.JPG"
+  },
+  {
+    "group": "2022",
+    "name": "Anuj Patel",
+    "role": "Executive Member",
+    "image": "anuj.jpg"
+  },
+  {
+    "group": "2023",
+    "name": "Soumyajeet Mitra",
+    "role": "President",
+    "image": "SMitra.jpg",
+    "thumbnail": "SMitra.jpg.portrait"
+  },
+  {
+    "group": "2023",
+    "name": "Sonali Sah",
+    "role": "Vice President",
+    "image": "SSah.jpg"
+  },
+  {
+    "group": "2023",
+    "name": "Prashanth Kumar",
+    "role": "General Secretary",
+    "image": "Prashanth.jpg"
+  },
+  {
+    "group": "2023",
+    "name": "Anand Nagar",
+    "role": "Convenor",
+    "image": "ANagar.jpg"
+  },
+  {
+    "group": "2023",
+    "name": "Rishabh Yadav",
+    "role": "Treasurer",
+    "image": "RYadav.jpg",
+    "thumbnail": "RYadav.jpg.portrait"
+  },
+  {
+    "group": "2023",
+    "name": "Yash Sinha",
+    "role": "Creative Head",
+    "image": "YSinha.jpeg",
+    "thumbnail": "YSinha.jpeg.portrait"
+  },
+  {
+    "group": "2023",
+    "name": "Ankit Jaiswal",
+    "role": "Event Management Head",
+    "image": "AJaiswal.jpg"
+  },
+  {
+    "group": "2023",
+    "name": "Ayush Chaudhary",
+    "role": "Sponsorship and Publicity Head",
+    "image": "AChaudhary.png"
+  },
+  {
+    "group": "2023",
+    "name": "Abhinav Krishna",
+    "role": "Web Development Head",
+    "image": "AKrishna.jpg"
+  },
+  {
+    "group": "2024",
+    "name": "Zeshan Hossain Sardar",
+    "role": "Executive Member",
+    "image": "ZHossain.png"
+  },
+  {
+    "group": "2024",
+    "name": "Riddhi Chowdhury",
+    "role": "Executive Member",
+    "image": "RChowdhury.jpg"
+  },
+  {
+    "group": "2024",
+    "name": "Sujaan Mookherjee",
+    "role": "Executive Member",
+    "image": "SMookherjee.jpg"
+  },
+  {
+    "group": "2024",
+    "name": "Sushanta Rajwar",
+    "role": "Executive Member",
+    "image": "SRajwar.jpg",
+    "thumbnail": "SRajwar.jpg.portrait"
+  },
+  {
+    "group": "2024",
+    "name": "Anupam Dey",
+    "role": "Executive Member",
+    "image": "ADey.png"
+  },
+  {
+    "group": "2024",
+    "name": "Dev Bardhan Singh",
+    "role": "Executive Member",
+    "image": "DBardhan.jpg"
+  },
+  {
+    "group": "2024",
+    "name": "Devesh kher",
+    "role": "Executive Member",
+    "image": "Dkher.jpg"
+  },
+  {
+    "group": "2024",
+    "name": "Sayak Acharya",
+    "role": "Executive Member",
+    "image": "SAcharya.jpg",
+    "thumbnail": "SAcharya.jpg.portrait"
+  },
+  {
+    "group": "2024",
+    "name": "Anagha Nagarajan",
+    "role": "Executive Member",
+    "image": "ANagarajan.jpeg"
+  },
+  {
+    "group": "2025",
+    "name": "Argha Talukder",
+    "role": "Executive Member",
+    "image": "ATalukder.jpg"
+  },
+  {
+    "group": "2025",
+    "name": "Palash Mistri",
+    "role": "Executive Member",
+    "image": "PMistri.jpg",
+    "thumbnail": "PMistri.jpg.portrait"
+  },
+  {
+    "group": "2025",
+    "name": "Ananya Pal",
+    "role": "Executive Member",
+    "image": "APal.jpg"
+  },
+  {
+    "group": "2025",
+    "name": "Bikram Sana",
+    "role": "Executive Member",
+    "image": "BSana.jpg",
+    "thumbnail": "BSana.jpg.portrait"
+  },
+  {
+    "group": "2025",
+    "name": "Ashita Tiwari",
+    "role": "Executive Member",
+    "image": "ATiwari.jpeg",
+    "thumbnail": "ATiwari.jpeg.portrait"
+  },
+  {
+    "group": "2025",
+    "name": "Pratik Dutta",
+    "role": "Executive Member",
+    "image": "PDutta.jpg",
+    "thumbnail": "PDutta.jpg.portrait"
+  },
+  {
+    "group": "2025",
+    "name": "Soumyadeep Samanta",
+    "role": "Executive Member",
+    "image": "SSamanta.jpg"
+  },
+  {
+    "group": "2025",
+    "name": "Ranjan Kumar",
+    "role": "Executive Member",
+    "image": "RKumar.jpg"
+  },
+  {
+    "group": "2025",
+    "name": "Nimcheki",
+    "role": "Executive Member",
+    "image": "Nimcheki.jpg"
+  },
+  {
+    "group": "2025",
+    "name": "Priyanka Gupta",
+    "role": "Executive Member",
+    "image": "PGupta.jpg"
+  },
+  {
+    "group": "2025",
+    "name": "Yash Maheswari",
+    "role": "Executive Member",
+    "image": "YMAHESHWARI.jpeg",
+    "thumbnail": "YMAHESHWARI.jpeg.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "Jaswanth Kandregula",
+    "role": "President",
+    "image": "IMG_4175 - JASWANTH KANDREGULA.JPG",
+    "thumbnail": "IMG_4175 - JASWANTH KANDREGULA.JPG.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "Vamsi Alla",
+    "role": "General Secretary",
+    "image": "IMG_20251111_145449 - Vamsi Alla.jpg"
+  },
+  {
+    "group": "2026",
+    "name": "Aditi Mahto",
+    "role": "Vice President",
+    "image": "00954e8e-854b-42fc-9111-b70abba815b8 - ADITI Mahto.jpeg",
+    "thumbnail": "00954e8e-854b-42fc-9111-b70abba815b8 - ADITI Mahto.jpeg.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "David Abhisekh G",
+    "role": "Treasurer",
+    "image": "chess_img - David Abhisekh G.jpg",
+    "thumbnail": "chess_img - David Abhisekh G.jpg.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "Manoj Kumar Doki",
+    "role": "Convener",
+    "image": "IMG_5440 - Manoj Kumar Doki.jpg"
+  },
+  {
+    "group": "2026",
+    "name": "Yoshitha Reddy",
+    "role": "Design Head",
+    "image": "IMG_20241215_112108 - Yoshitha Reddy.jpg",
+    "thumbnail": "IMG_20241215_112108 - Yoshitha Reddy.jpg.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "Azmeera Akhil",
+    "role": "Operation Head",
+    "image": "IMG_20250709_001815_251 - Azmeera Akhil.webp",
+    "thumbnail": "IMG_20250709_001815_251 - Azmeera Akhil.webp.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "Shazeena Hussain",
+    "role": "Sponsorship Head",
+    "image": "20250308_124939 - Shazeena Hussain.jpg",
+    "thumbnail": "20250308_124939 - Shazeena Hussain.jpg.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "Milita Ghosh",
+    "role": "Publicity Head",
+    "image": "IMG_20250225_121913 - Milita Ghosh.jpg"
+  },
+  {
+    "group": "2026",
+    "name": "Srinjay Rakshit",
+    "role": "Event Head",
+    "image": "pic2 - Sima Rakshit.jpg"
+  },
+  {
+    "group": "2026",
+    "name": "Pochepalli Charan Teja",
+    "role": "Tech Head",
+    "image": "PochepalliCharamTeja-TechHead.jpeg",
+    "thumbnail": "PochepalliCharamTeja-TechHead.jpeg.portrait"
+  },
+  {
+    "group": "2026",
+    "name": "Pratik Dutta",
+    "role": "M.Tech Representative",
+    "image": "PDutta.jpg",
+    "thumbnail": "PDutta.jpg.portrait"
+  }
+]

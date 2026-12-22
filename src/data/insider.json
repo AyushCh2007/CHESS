@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Working of a Screw Chiller",
+    "image": "insider7.jpg",
+    "body": "26th December, 2021",
+    "description": "A rotating screw compressor circulates refrigerant through a cooling cycle."
+  },
+  {
+    "title": "Air Separation Unit (ASU).",
+    "image": "insider6.jpg",
+    "body": "19th October, 2021",
+    "description": "Air separation isolates components such as nitrogen and oxygen from an air stream."
+  },
+  {
+    "title": "Functioning of Valves",
+    "image": "insider1.jpg",
+    "body": "15th September, 2021",
+    "description": "Valves open, restrict or stop flow through process piping."
+  },
+  {
+    "title": "Working of a Boiler",
+    "image": "insider2.jpg",
+    "body": "15th August, 2021",
+    "description": "A boiler transfers heat to water to generate steam."
+  },
+  {
+    "title": "Reciprocating Pumps",
+    "image": "insider12.jpg",
+    "body": "11th November, 2022",
+    "description": "A piston changes chamber volume to draw in and discharge liquid."
+  },
+  {
+    "title": "Shell and Tube Heat Exchanger",
+    "image": "insider11.jpg",
+    "body": "10th October, 2022",
+    "description": "Heat moves between separate fluid streams through a bundle of tubes."
+  },
+  {
+    "title": "Fluidized Bed Dryer",
+    "image": "insider10.jpg",
+    "body": "10th September, 2022",
+    "description": "Upward gas flow suspends solid particles and carries away moisture."
+  },
+  {
+    "title": "Rotary drum filter",
+    "image": "insider9.jpg",
+    "body": "10th August, 2022",
+    "description": "A rotating filter drum separates solids from liquid across a porous surface."
+  },
+  {
+    "title": "Pulse jet bag filter",
+    "image": "insider8.jpg",
+    "body": "10th July, 2022",
+    "description": "Short pulses release collected dust from fabric filters."
+  },
+  {
+    "title": "Autoclave",
+    "image": "insider5.jpg",
+    "body": "10th June, 2022",
+    "description": "An autoclave holds material under controlled pressure and temperature."
+  },
+  {
+    "title": "Distillation column",
+    "image": "insider4.jpg",
+    "body": "9th May, 2022",
+    "description": "Repeated contact between vapour and liquid separates components by volatility."
+  },
+  {
+    "title": "Cooling Tower",
+    "image": "insider3.jpg",
+    "body": "4th March, 2022",
+    "description": "Air and water exchange heat as some circulating water evaporates."
+  }
+]

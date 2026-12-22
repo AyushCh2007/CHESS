@@ -1,39 +1,327 @@
-import './App.css'
-import Main from './Components/Main';
-import Faculty from './Components/Faculty/Faculty'
-import { BrowserRouter
-, Routes, Route } from "react-router-dom";
-import Member from './Components/Member/Member';
-import Alumni from './Components/Alumni/Alumni';
-import ChemKriti2021 from './Components/Event/ChemKriti2021'
-import ChemKriti2022 from './Components/Event/ChemKriti2022'
-import ChemKriti2025 from './Components/Event/ChemKriti2025'
-import More from './Components/Event/More';
-import Chemeinsider from './Components/Preview/Chemeinsider';
-import Achatwithchess from './Components/Preview/Achatwithchess';
-import Blog from './Components/Blogs/Blog';
-import Error from './Components/Error'
-function App() {
+import { PageMotion } from "./Motion";
+import pages from "./data/pages.json";
+import { lazy, Suspense, useEffect, useState, useRef } from "react";
+import {
+  BrowserRouter,
+  Link,
+  Routes,
+  Route,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
+import { Icon, Action, Photo, email, socials, NotFound } from "./ui";
+import Home from "./Home";
+import { recruitmentOpen } from "./Upcoming";
+import updates from "./data/updates.json";
+import "./App.css";
+import "./Motion.css";
+import "./Engineering.css";
+const People = lazy(() => import("./People"));
+const Events = lazy(() => import("./Events"));
+const Resources = lazy(() => import("./Resources"));
+const Community = lazy(() => import("./Community"));
+const Editor = lazy(() => import("./Editor"));
+const menu = [
+  ["Home", "/"],
+  ["About", "/about"],
+  [
+    "Events",
+    "/events",
+    {
+      "All events": "/events",
+      ChemKriti: "/chemkriti",
+      "More events": "/more",
+    },
+  ],
+  [
+    "Resources",
+    "/resources",
+    {
+      "Resource library": "/resources",
+      "Placement stories": "/blogs",
+      "A Chat With ChESS": "/achatwithchess",
+      "Chem-E-Insider": "/chemeinsider",
+    },
+  ],
+  [
+    "People",
+    "/member",
+    { Team: "/member", Faculty: "/faculty", Alumni: "/alumni" },
+  ],
+  ["Gallery", "/gallery"],
+  ["Contact", "/contact"],
+];
+function Brand() {
   return (
-    <div className="App">
-      <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<Main/>}/>
-        <Route path='/faculty' element={<Faculty/>}/>
-        <Route path='/alumni' element={<Alumni/>}/>
-        <Route path='/member' element={<Member/>}/>
-        <Route path='/chemeinsider' element={<Chemeinsider/>}/>
-        <Route path='/achatwithchess' element={<Achatwithchess/>}/>
-        <Route path='/chemKriti2021' element={<ChemKriti2021/>}/>
-        <Route path='/chemKriti2022' element={<ChemKriti2022/>}/>
-        <Route path='/chemKriti2025' element={<ChemKriti2025/>}/>
-        <Route path='/more' element={<More/>}/>
-        <Route path='/blogs' element={<Blog/>}/>
-        <Route path='*' element={<Error/>}/>
-      </Routes>
-      </BrowserRouter>
-    </div>
+    <Link className="brand" to="/" aria-label="ChESS home">
+      <Photo priority file="LOGO.png" />
+      <span>
+        ChESS<small>NIT Durgapur</small>
+      </span>
+    </Link>
   );
 }
-
-export default App;
+function Header({ path }) {
+  const [mobile, toggle] = useState(false),
+    [open, set] = useState(""),
+    [dark, theme] = useState(() => localStorage.getItem("theme") === "dark");
+  const header = useRef(),
+    hamburger = useRef();
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  }, [dark]);
+  function close() {
+    toggle(false);
+    set("");
+  }
+  useEffect(() => {
+    function outside(e) {
+      if (!header.current.contains(e.target)) close();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, []);
+  return (
+    <header
+      ref={header}
+      onClick={(e) => {
+        if (e.target.closest("a")) close();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          if (open) {
+            header.current
+              .querySelector("[aria-expanded=true].navitem")
+              ?.focus();
+            set("");
+          } else {
+            close();
+            hamburger.current.focus();
+          }
+        }
+      }}
+    >
+      <div className="wrap navbar">
+        <Brand />
+        <nav
+          id="primary"
+          className={mobile ? "mainnav mobile" : "mainnav"}
+          aria-label="Main navigation"
+        >
+          {menu.map(([name, url, sub]) => {
+            let current =
+              path === url ||
+              Object.values(sub || {}).includes(path) ||
+              (name === "Events" && path.startsWith("/chemkriti")) ||
+              (name === "Resources" && path.startsWith("/blogs/"));
+            return sub ? (
+              <div key={url} className="dropdown">
+                <button
+                  className={"navitem " + (current ? "current" : "")}
+                  aria-expanded={open === name}
+                  onClick={() => set(open === name ? "" : name)}
+                >
+                  {name}
+                  <Icon name="chevron-down" size={15} />
+                </button>
+                {open === name && (
+                  <div className="sub">
+                    {Object.entries(sub).map(([label, to]) => (
+                      <Link key={to} to={to}>
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                className={"navitem " + (current ? "current" : "")}
+                key={url}
+                to={url}
+              >
+                {name}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="tools">
+          <button
+            className="round theme"
+            aria-label={dark ? "Light mode" : "Dark mode"}
+            onClick={() => theme(!dark)}
+          >
+            <Icon name={dark ? "sun" : "moon"} size={19} />
+          </button>
+          <Action to="/join" icon="arrow-up-right">
+            {recruitmentOpen() ? "Apply to ChESS" : "Membership"}
+          </Action>
+          <button
+            className="round hamburger"
+            ref={hamburger}
+            aria-label="Toggle menu"
+            aria-controls="primary"
+            aria-expanded={mobile}
+            onClick={() => {
+              toggle(!mobile);
+              set("");
+            }}
+          >
+            <Icon name={mobile ? "x" : "menu"} />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="footgrid">
+          <div>
+            <Brand />
+            <p>
+              Chemical Engineering Students’ Society
+              <br />
+              National Institute of Technology Durgapur
+              <br />
+              West Bengal, India
+            </p>
+          </div>
+          {Object.entries({
+            Explore: {
+              About: "/about",
+              Events: "/events",
+              Gallery: "/gallery",
+              Resources: "/resources",
+            },
+            Community: {
+              Team: "/member",
+              Alumni: "/alumni",
+              Faculty: "/faculty",
+              [recruitmentOpen() ? "Apply to ChESS" : "Membership"]: "/join",
+            },
+          }).map(([t, list]) => (
+            <div key={t}>
+              <h3>{t}</h3>
+              {Object.entries(list).map(([label, url]) => (
+                <Link key={label} to={url}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+          ))}
+          <div>
+            <h3>Get in touch</h3>
+            <a href={"mailto:" + email}>{email}</a>
+            {Object.entries(socials).map(([name, url]) => (
+              <a key={url} href={url}>
+                {name} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="copy">
+          © {new Date().getFullYear()} ChESS, NIT Durgapur{" "}
+          <Link to="/contact">Contact & updates</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
+function Site() {
+  const navigationType = useNavigationType();
+  const previousPath = useRef();
+  const { pathname } = useLocation(),
+    path = pathname.toLowerCase().replace(/\/$/, "") || "/",
+    section = path.split("/")[1] || "home";
+  useEffect(() => {
+    if (previousPath.current === path) return;
+    previousPath.current = path;
+    if (navigationType !== "POP") window.scrollTo(0, 0);
+    document.title =
+      (pages[section]?.[0] ||
+        (/chemkriti\d+/.test(section)
+          ? "ChemKriti " + section.slice(-4)
+          : "Page not found")) + " | ChESS NIT Durgapur";
+    const description = pages[section]?.[1] || pages.events[1];
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+    document.getElementById("main")?.focus({ preventScroll: true });
+  }, [path, section, navigationType]);
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header path={path} />
+      {updates.announcement && (
+        <div className="notice">{updates.announcement}</div>
+      )}
+      <main id="main" tabIndex={-1}>
+        <Suspense
+          fallback={
+            <p className="wrap section" role="status">
+              <span className="loading-dial" aria-hidden="true" /> Loading…
+            </p>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            {["member", "faculty", "alumni"].map((k) => (
+              <Route key={k} path={k} element={<People key={k} page={k} />} />
+            ))}
+            {[
+              "events",
+              "more",
+              "chemkriti",
+              "chemkriti2025",
+              "chemkriti2022",
+              "chemkriti2021",
+            ].map((k) => (
+              <Route key={k} path={k} element={<Events key={k} page={k} />} />
+            ))}
+            {[
+              "resources",
+              "blogs",
+              "blogs/:slug",
+              "achatwithchess",
+              "chemeinsider",
+            ].map((k) => (
+              <Route
+                key={k}
+                path={k}
+                element={<Resources key={k} page={k} />}
+              />
+            ))}
+            {["gallery", "about", "contact", "join"].map((k) => (
+              <Route
+                key={k}
+                path={k}
+                element={<Community key={k} page={k} />}
+              />
+            ))}
+            <Route path="/editor" element={<Editor />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <PageMotion />
+        </Suspense>
+      </main>
+      <Footer />
+    </>
+  );
+}
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Site />
+    </BrowserRouter>
+  );
+}
