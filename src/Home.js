@@ -1,3 +1,6 @@
+import Membership from "./Membership";
+import ProcessLab from "./ProcessLab";
+import { Instrument } from "./PlantNavigation";
 import { EquipmentSymbol } from "./ProcessDiagram";
 import equipment from "./data/equipment.json";
 import { EditionFeature } from "./Festival";
@@ -18,7 +21,15 @@ function Hero() {
     set((position + by + slides.length) % slides.length);
   }
   return (
-    <section className="hero pattern">
+    <section className="hero pattern" id="welcome">
+      <div className="technical-type" aria-hidden="true">
+        <span>
+          Thermodynamics · Fluid mechanics · Heat transfer · Process control
+        </span>
+        <span>
+          Mass transfer · Reaction engineering · Distillation · Process design
+        </span>
+      </div>
       <div className="wrap split">
         <div className="pitch">
           <div className="mast">
@@ -28,11 +39,10 @@ function Hero() {
             <span>Est. 2020</span>
           </div>
           <h1>
-            Chemical
-            <br />
-            Engineering
-            <br />
-            <em>Students’ Society</em>
+            <span>Chemical</span> <span>Engineering</span>{" "}
+            <span>
+              <em>Students’ Society</em>
+            </span>
           </h1>
           <p>
             Connecting students, faculty and alumni through industry webinars,
@@ -97,15 +107,17 @@ function Hero() {
         </div>
       </div>
       <div className="wrap process-link">
-        <Link to="/chemeinsider">
-          <span className="unit-brand">
+        <div className="lab-shortcuts">
+          <Link to="/chemeinsider" className="unit-brand">
             <EquipmentSymbol index={0} />
             Chem-E-Insider
-          </span>
-          <strong>
-            Explore the equipment <Icon name="arrow-right" />
-          </strong>
-        </Link>
+          </Link>
+          <a href="#process">
+            <strong>
+              Explore the equipment <Icon name="arrow-right" />
+            </strong>
+          </a>
+        </div>
         <nav className="unit-nav" aria-label="Equipment guides">
           {equipment.map(([title, query], i) => (
             <Link
@@ -120,6 +132,7 @@ function Hero() {
       </div>
       {full && (
         <Viewer
+          filmstrip
           items={slides}
           index={position}
           onSelect={set}
@@ -134,36 +147,31 @@ export function Stats() {
     <div className="impact">
       <div className="wrap metrics">
         {[
-          ["users", members.length, "Team members", "/member"],
-          ["graduation-cap", alumni.length, "Alumni", "/alumni"],
-          ["monitor-play", "12+", "Webinars", "/events"],
-          ["book-open", "3+", "Courses", "/about"],
-        ].map(([icon, value, label, to]) => (
-          <Link to={to} key={label}>
-            <span className="mark">
-              <Icon name={icon} size={29} />
-            </span>
+          [members.length, "Team members", "/member"],
+          [alumni.length, "Alumni", "/alumni"],
+          ["12+", "Webinars", "/events"],
+          ["3+", "Courses", "/about"],
+        ].map(([value, label, to], index) => (
+          <Link to={to} key={label} aria-label={value + " " + label}>
+            <Instrument index={index} />
             <div>
-              <strong>{value}</strong>
+              <strong className="counter">
+                {String(value)
+                  .split("")
+                  .map((digit, i) =>
+                    digit === "+" ? (
+                      digit
+                    ) : (
+                      <span key={i}>
+                        <b>{digit}</b>
+                      </span>
+                    ),
+                  )}
+              </strong>
               {label}
             </div>
           </Link>
         ))}
-      </div>
-    </div>
-  );
-}
-export function JoinBanner() {
-  return (
-    <div className="wrap">
-      <div className="joinbox">
-        <div>
-          <h2>Find your place at ChESS</h2>
-          <p>Help plan a festival, share your ideas or mentor a student.</p>
-        </div>
-        <Action to="/join" icon="arrow-up-right">
-          Get involved
-        </Action>
       </div>
     </div>
   );
@@ -173,7 +181,8 @@ export default function Home() {
     <>
       <Hero />
       <Stats />
-      <section className="wrap section">
+      <ProcessLab />
+      <section className="wrap section" id="highlights">
         <Heading
           label="Events"
           title="Event highlights"
@@ -220,7 +229,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="tint">
+      <section className="tint society-story" id="society">
         <div className="wrap split section">
           <Photo
             file="Group-Photo.jpeg"
@@ -244,48 +253,57 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="wrap section">
-        <Heading
-          label="Learn with ChESS"
-          title="Student resources"
-          to="/resources"
-          link="Open library"
-        />
-        <div className="tiles resource-deck">
-          {[
-            [
-              "briefcase-business",
-              "Placement stories",
-              "Read first-hand accounts of tests, interviews and campus offers.",
-              "/blogs",
-            ],
-            [
-              "video",
-              "A Chat With ChESS",
-              "Watch graduates discuss their careers and interview preparation.",
-              "/achatwithchess",
-            ],
-            [
-              "flask-conical",
-              "Chem-E-Insider",
-              "Explore illustrated guides to chemical engineering equipment.",
-              "/chemeinsider",
-            ],
-          ].map(([icon, title, desc, url]) => (
-            <Link to={url} key={url} className="card pad">
-              <span className="mark">
-                <Icon name={icon} />
-              </span>
-              <h3>
-                {title}
-                <Icon name="arrow-up-right" />
-              </h3>
-              <p>{desc}</p>
-            </Link>
-          ))}
+      <section className="notebook" id="library">
+        <div className="wrap section">
+          <Heading
+            label="Learn with ChESS"
+            title="Student resources"
+            to="/resources"
+            link="Open library"
+          />
+          <div className="tiles resource-deck">
+            {[
+              [
+                "briefcase-business",
+                "Placement stories",
+                "Read first-hand accounts of tests, interviews and campus offers.",
+                "/blogs",
+              ],
+              [
+                "video",
+                "A Chat With ChESS",
+                "Watch graduates discuss their careers and interview preparation.",
+                "/achatwithchess",
+              ],
+              [
+                "flask-conical",
+                "Chem-E-Insider",
+                "Explore illustrated guides to chemical engineering equipment.",
+                "/chemeinsider",
+              ],
+            ].map(([icon, title, desc, url]) => (
+              <Link to={url} key={url} className="card pad">
+                <span className="resource-print" aria-hidden="true">
+                  <EquipmentSymbol
+                    index={
+                      url === "/blogs" ? 0 : url === "/achatwithchess" ? 1 : 3
+                    }
+                  />
+                </span>
+                <span className="mark">
+                  <Icon name={icon} />
+                </span>
+                <h3>
+                  {title}
+                  <Icon name="arrow-up-right" />
+                </h3>
+                <p>{desc}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-      <section className="wrap section compact">
+      <section className="wrap section photo-spread" id="photos">
         <Heading
           label="Gallery"
           title="Life at ChESS"
@@ -294,7 +312,7 @@ export default function Home() {
         />
         <Gallery items={[gallery[8], gallery[6], gallery[7]]} />
       </section>
-      <JoinBanner />
+      <Membership />
     </>
   );
 }

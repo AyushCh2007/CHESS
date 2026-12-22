@@ -1,0 +1,421 @@
+/* Membership campaign */
+.joinbox {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--black);
+  padding: clamp(24px, 4vw, 62px);
+  margin-block: clamp(26px, 4vw, 62px);
+  border: 3px solid var(--black);
+  box-shadow: 7px 7px var(--black);
+  align-items: center;
+}
+.joinbox:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(var(--black) 1px, transparent 1.5px) 0 0/14px 14px;
+  mask-image: linear-gradient(105deg, transparent 48%, black);
+}
+.joinbox:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--black) 0 9px,
+    transparent 9px 18px
+  );
+}
+.joinbox .kicker {
+  background: var(--graphite);
+  color: var(--paper);
+  box-shadow: 3px 3px var(--pink);
+  letter-spacing: 0.08em;
+  font: 700 13px var(--mono);
+}
+.joinbox :is(h1, h2) {
+  color: var(--black);
+  font:
+    400 clamp(44px, 6.8vw, 104px)/1.03 Anton,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 24px 0 15px;
+}
+.joinbox h2 span {
+  display: block;
+  color: var(--paper);
+  -webkit-text-stroke: 0.046em var(--black);
+  paint-order: stroke fill;
+  text-shadow: 0.04em 0.04em var(--black);
+}
+.joinbox p {
+  color: var(--black);
+  max-width: 44ch;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 550;
+}
+.joinbox .btn {
+  background: var(--black);
+  color: var(--paper);
+  box-shadow: 4px 4px var(--pink);
+  max-width: 100%;
+  padding: 12px 16px;
+  white-space: normal;
+}
+.joinbox .btn:focus-visible {
+  outline-color: var(--black);
+  outline-offset: 7px;
+}
+.mixer-print {
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  filter: drop-shadow(5px 6px 0 var(--black));
+}
+@media (max-width: 700px) {
+  .joinbox {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 18px 27px;
+    gap: 12px;
+  }
+  .joinbox :is(h1, h2) {
+    font-size: clamp(40px, 10.8vw, 70px);
+  }
+  .joinbox:before {
+    mask-image: linear-gradient(to bottom, transparent 52%, black);
+  }
+  .mixer-print {
+    width: min(72%, 230px);
+  }
+  .joinbox .btn {
+    font-size: 14px;
+  }
+}
+
+/* Keyboard navigation and touch targets */
+header .sub {
+  border: 2px solid var(--black);
+  border-radius: 0;
+  box-shadow: 4px 4px var(--cyan);
+}
+header .sub a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+header .sub a[aria-current] {
+  background: var(--cyan);
+  color: var(--black);
+}
+header .sub a:focus-visible {
+  background: var(--yellow);
+  color: var(--black);
+  outline: 2px solid var(--black);
+  outline-offset: -2px;
+}
+header .navitem:focus-visible {
+  outline-offset: 1px;
+}
+header .mainnav.mobile .navitem {
+  padding-inline: 12px;
+  border-bottom: 1px solid #ffffff35;
+}
+header .mainnav.mobile .sub {
+  box-shadow: none;
+  margin-block: 4px 8px;
+}
+header .hamburger[aria-expanded="true"] {
+  background: var(--cyan);
+  color: var(--black);
+}
+:where(main, footer)
+  :is(button, a, summary, input, select, textarea):focus-visible {
+  scroll-margin-block: 14px;
+}
+:where(dialog, footer, .lab) :is(button, a):focus-visible {
+  outline-color: var(--yellow);
+}
+.skip {
+  color: var(--ink);
+}
+@media (max-width: 1000px) {
+  .mainnav.mobile {
+    max-height: calc(100dvh - 82px);
+    overscroll-behavior: contain;
+  }
+  .filters input,
+  .filters select,
+  form :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 540px) {
+  .footgrid a:not(.brand) {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    min-height: 44px;
+  }
+  main details summary {
+    padding-block: 10px;
+    min-height: 44px;
+  }
+  .directory-tools {
+    scroll-margin-top: 20px;
+  }
+}
+
+/* Photo contact sheet */
+.album h2 {
+  font:
+    400 clamp(32px, 3.7vw, 56px)/1.1 Anton,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.album .tile {
+  background: var(--graphite);
+}
+.album .gallery-spread + .heading {
+  border-top: 2px dashed var(--line);
+  padding-top: 32px;
+}
+.viewer {
+  display: flex;
+  flex-direction: column;
+  max-height: 96dvh;
+  border: 2px solid var(--paper);
+}
+.viewerbar {
+  background: var(--graphite);
+  flex: none;
+}
+.viewerbar strong {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.viewerbar .round {
+  width: 44px;
+  height: 44px;
+}
+.viewerbar:last-child {
+  justify-content: center;
+  gap: clamp(10px, 3vw, 36px);
+}
+.viewerbar span {
+  color: var(--yellow);
+  white-space: nowrap;
+}
+.zoom-control {
+  background: var(--cyan);
+  color: var(--black);
+  min-height: 44px;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.viewimg {
+  min-height: 0;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+  height: 74dvh;
+}
+.filmstrip {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  justify-content: safe center;
+  overflow-x: auto;
+  padding: 10px;
+  background: var(--black);
+  flex: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cyan) var(--black);
+}
+.filmstrip button {
+  width: clamp(54px, 7vw, 92px);
+  height: clamp(44px, 5vw, 68px);
+  border: 2px solid transparent;
+  flex: none;
+}
+.filmstrip img {
+  height: 100%;
+  object-fit: cover;
+}
+.filmstrip button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 1px var(--yellow);
+}
+.filmstrip button:not([aria-pressed="true"]) {
+  opacity: 0.68;
+}
+.filmstrip button:is(:focus-visible, :hover) {
+  opacity: 1;
+}
+body:has(dialog[open]) :is(.ribbon div, .plant *) {
+  animation-play-state: paused;
+}
+@media (max-width: 540px) {
+  .viewer {
+    width: 95vw;
+  }
+  .viewerbar {
+    font-size: 13px;
+  }
+  .viewerbar:last-child {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .zoom-control {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .viewer:has(.zoom) .filmstrip {
+    display: none;
+  }
+  .viewer:has(.filmstrip) .viewimg:not(.zoom) {
+    height: min(72vw, 58dvh);
+  }
+}
+@media (max-height: 460px) {
+  .filmstrip {
+    display: none;
+  }
+  .viewerbar {
+    padding-block: 4px;
+    font-size: 13px;
+  }
+}
+
+/* Layered print effects stay inside each link. */
+.resource-deck a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.resource-print {
+  position: absolute;
+  right: 6%;
+  top: 10px;
+  width: 74px;
+  color: currentColor;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: -1;
+}
+.resource-deck .card h3 {
+  margin-top: 24px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .joinbox .btn:hover,
+  .zoom-control:hover {
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .footgrid a:not(.brand):hover,
+  .copy a:hover {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .resource-deck a:is(:hover, :focus-visible) .resource-print {
+    opacity: 0.68;
+  }
+  .album .tile:hover .tile-label {
+    background: var(--yellow);
+  }
+  .team-id:focus-within,
+  .team-id:hover {
+    box-shadow: 6px 6px var(--cyan);
+  }
+  .team-id:is(:hover, :focus-within) .id-head {
+    background: var(--cyan);
+    color: var(--black);
+  }
+  .team-id:is(:hover, :focus-within) .id-head span {
+    color: inherit;
+  }
+}
+@keyframes page-pass {
+  from {
+    transform: scaleX(0);
+  }
+  65% {
+    transform: scaleX(1);
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dial-in {
+  from {
+    transform: rotate(-124deg);
+  }
+}
+@keyframes mixer-turn {
+  to {
+    transform: scaleX(0.12);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-flash {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      var(--cyan) 65%,
+      var(--pink) 65% 85%,
+      var(--lime) 85%
+    );
+    z-index: 30;
+    pointer-events: none;
+    transform-origin: left;
+    animation: page-pass 0.46s var(--settle) both;
+  }
+  main > .intro {
+    animation: fade 0.28s ease-out;
+  }
+  .joinbox.arrive .mixer-needle {
+    transform-origin: 286px 50px;
+    animation: dial-in 0.95s var(--spring) 0.15s backwards;
+  }
+  .joinbox.arrive .mixer-blade {
+    transform-origin: 180px 169px;
+    animation: mixer-turn 0.5s ease-in-out 6 alternate;
+  }
+  .resource-print,
+  .instrument,
+  .footgrid a,
+  .filmstrip button,
+  .id-head {
+    transition:
+      transform 0.3s var(--settle),
+      opacity 0.2s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .filmstrip {
+    scroll-behavior: smooth;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .resource-deck a:is(:hover, :focus-visible) .resource-print {
+      transform: rotate(-9deg) scale(1.09);
+    }
+    .metrics a:hover .instrument {
+      transform: rotate(-5deg);
+    }
+    .footgrid a:not(.brand):hover {
+      transform: translateX(4px);
+    }
+  }
+}

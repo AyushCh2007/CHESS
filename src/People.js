@@ -141,8 +141,13 @@ export default function People({ page }) {
                       id={"person-" + slug(p.name)}
                       data-person={slug(p.name)}
                       key={p.name}
-                      className="card"
+                      className={page === "member" ? "card team-id" : "card"}
                     >
+                      {page === "member" && (
+                        <div className="id-head">
+                          <span>ChESS</span> 2026–27
+                        </div>
+                      )}
                       <button
                         className="print portrait"
                         aria-label={"View portrait of " + p.name}
@@ -160,6 +165,14 @@ export default function People({ page }) {
                       <div className="pad">
                         <h3>{p.name}</h3>
                         <p>{p.role}</p>
+                        {page === "member" && (
+                          <div className="id-foot">
+                            <span>Chemical Engineering</span>
+                            {p.group.startsWith("2")
+                              ? "Class of " + p.group
+                              : p.group}
+                          </div>
+                        )}
                         {story(p) && (
                           <Link
                             className="textlink"

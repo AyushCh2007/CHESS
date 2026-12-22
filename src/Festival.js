@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Photo, Icon, Action } from "./ui";
 import editions from "./data/events.json";
@@ -34,10 +35,50 @@ export function FestivalRecap({ edition }) {
     </>
   );
 }
+function Ribbon({ children }) {
+  return (
+    <div className="ribbon" aria-hidden="true">
+      <div>
+        {[0, 1].map((copy) => (
+          <span key={copy}>{children} ✦ </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function EditionFeature() {
+  const [paused, setPaused] = useState(false);
   const edition = festivals[0];
   return (
-    <article className="edition-feature">
+    <article className="edition-feature" data-paused={paused}>
+      <div className="festival-bands">
+        <Ribbon>
+          {edition.items
+            .map((item) => item.title.replace(/ 20[0-9]{2}$/, ""))
+            .join(" ✦ ")}
+        </Ribbon>
+        <Ribbon>ChemKriti ✦ Innovate ✦ Engineer ✦ Excel ✦ NIT Durgapur</Ribbon>
+      </div>
+      <button
+        className="ribbon-toggle"
+        onClick={() => setPaused(!paused)}
+        aria-label={
+          paused ? "Resume festival animation" : "Pause festival animation"
+        }
+      >
+        <svg
+          viewBox="0 0 20 20"
+          width="18"
+          height="18"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d={paused ? "M5 2L18 10L5 18Z" : "M4 3H8V17H4Z M12 3H16V17H12Z"}
+          />
+        </svg>
+      </button>
       <div className="edition-type">
         <small>Department festival archive</small>
         <h3>

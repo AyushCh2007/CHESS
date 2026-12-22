@@ -1,6 +1,6 @@
 import ProcessDiagram from "./ProcessDiagram";
 import { useSwipe } from "./Motion";
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 export const email = "chessnitd2020@gmail.com";
 export const socials = {
@@ -117,6 +117,7 @@ export function Photo({
           : undefined
       }
       loading={priority ? "eager" : "lazy"}
+      decoding="async"
       src={media(file)}
       srcSet={
         responsive
@@ -141,8 +142,9 @@ export const gallery = [
   ["INAUGURATION_1.PNG", "ChemKriti 2022 inauguration"],
   ["INAUGURATION_2.PNG", "ChemKriti 2022 ceremony"],
 ];
-export function Viewer({ items, index, onClose, onSelect }) {
+export function Viewer({ items, index, onClose, onSelect, filmstrip = false }) {
   const dialog = useRef();
+  const strip = useRef();
   const [zoom, setZoom] = useState(false);
   const imageBox = useRef(null);
   const point = useRef({ x: 0.5, y: 0.5 });
@@ -178,15 +180,25 @@ export function Viewer({ items, index, onClose, onSelect }) {
       : 0;
   }, [zoom]);
   const swipe = useSwipe(move, toggleZoom, zoom);
-  useEffect(() => {
-    let el = dialog.current;
+  useLayoutEffect(() => {
+    const el = dialog.current;
     el.showModal();
     return () => el.close();
   }, []);
-  let [file, title] = items[index];
-  function move(delta) {
+  useLayoutEffect(() => {
+    const track = strip.current;
+    if (!track) return;
+    const active = track.children[index];
+    track.scrollLeft =
+      active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2;
+  }, [index]);
+  const [file, title] = items[index];
+  function choose(next) {
     setZoom(false);
-    onSelect((index + delta + items.length) % items.length);
+    onSelect(next);
+  }
+  function move(delta) {
+    choose((index + delta + items.length) % items.length);
   }
   return (
     <dialog
@@ -197,9 +209,28 @@ export function Viewer({ items, index, onClose, onSelect }) {
         if (e.target === dialog.current) onClose();
       }}
       onKeyDown={(e) => {
-        if (zoom) return;
-        if (e.key === "ArrowLeft") move(-1);
-        if (e.key === "ArrowRight") move(1);
+        if (
+          zoom &&
+          e.target === imageBox.current &&
+          e.key.startsWith("Arrow")
+        ) {
+          e.preventDefault();
+          const box = imageBox.current;
+          if (e.key === "ArrowLeft") box.scrollLeft -= 80;
+          if (e.key === "ArrowRight") box.scrollLeft += 80;
+          if (e.key === "ArrowUp") box.scrollTop -= 80;
+          if (e.key === "ArrowDown") box.scrollTop += 80;
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const delta = e.key === "ArrowLeft" ? -1 : 1;
+          if (strip.current?.contains(e.target))
+            strip.current.children[
+              (index + delta + items.length) % items.length
+            ].focus({ preventScroll: true });
+          move(delta);
+        }
       }}
     >
       <div className="viewer">
@@ -218,6 +249,30 @@ export function Viewer({ items, index, onClose, onSelect }) {
         >
           <Photo slide priority file={file} alt={title} />
         </button>
+        {filmstrip && (
+          <div
+            ref={strip}
+            role="group"
+            aria-label="Choose photograph"
+            className="filmstrip"
+          >
+            {items.map(([image, caption], i) => (
+              <button
+                key={image}
+                aria-label={caption}
+                aria-pressed={index === i}
+                onClick={() => choose(i)}
+              >
+                <img
+                  alt=""
+                  src={media(image, true)}
+                  decoding="async"
+                  loading="lazy"
+                />
+              </button>
+            ))}
+          </div>
+        )}
         <div className="viewerbar">
           <button
             className="round"
@@ -226,7 +281,19 @@ export function Viewer({ items, index, onClose, onSelect }) {
           >
             <Icon name="arrow-left" />
           </button>
-          {index + 1} / {items.length}
+          <span>
+            {index + 1} / {items.length}
+          </span>
+          <button
+            className="zoom-control"
+            onClick={() => {
+              point.current = { x: 0.5, y: 0.5 };
+              setZoom(!zoom);
+              imageBox.current.focus({ preventScroll: true });
+            }}
+          >
+            {zoom ? "Fit image" : "Zoom in"}
+          </button>
           <button className="round" aria-label="Next" onClick={() => move(1)}>
             <Icon name="arrow-right" />
           </button>
@@ -235,23 +302,40 @@ export function Viewer({ items, index, onClose, onSelect }) {
     </dialog>
   );
 }
-export function Gallery({ items = gallery }) {
+export function Gallery({ items = gallery, album = items }) {
   const [index, select] = useState(null);
   return (
     <div className="tiles gallery-spread">
-      {items.map(([file, title], i) => (
-        <button className="tile" key={file} onClick={() => select(i)}>
-          <Photo file={file} responsive />
-          <span className="tile-label">
-            {title}
-            <Icon name="expand" size={17} />
-          </span>
-        </button>
-      ))}
+      {items.map((photo, i) => {
+        const [file, title] = photo;
+        return (
+          <button
+            className="tile"
+            key={file}
+            aria-haspopup="dialog"
+            onClick={() => select(album.indexOf(photo))}
+          >
+            <Photo
+              file={file}
+              responsive
+              sizes={
+                i === 0
+                  ? "(max-width:800px) 90vw, 50vw"
+                  : "(max-width:800px) 45vw, 25vw"
+              }
+            />
+            <span className="tile-label">
+              {title}
+              <Icon name="expand" size={17} />
+            </span>
+          </button>
+        );
+      })}
       {index !== null && (
         <Viewer
+          filmstrip
           index={index}
-          items={items}
+          items={album}
           onSelect={select}
           onClose={() => select(null)}
         />

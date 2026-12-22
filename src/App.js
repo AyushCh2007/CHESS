@@ -16,6 +16,10 @@ import updates from "./data/updates.json";
 import "./App.css";
 import "./Motion.css";
 import "./Engineering.css";
+import "./Showcase.css";
+import "./Plant.css";
+import "./Finishing.css";
+import PlantNavigation from "./PlantNavigation";
 const People = lazy(() => import("./People"));
 const Events = lazy(() => import("./Events"));
 const Resources = lazy(() => import("./Resources"));
@@ -76,12 +80,21 @@ function Header({ path }) {
     set("");
   }
   useEffect(() => {
+    if (mobile)
+      header.current
+        .querySelector(".mainnav .navitem")
+        ?.focus({ preventScroll: true });
+  }, [mobile]);
+  useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 1000px)");
+    narrow.addEventListener("change", close);
     function outside(e) {
       if (!header.current.contains(e.target)) close();
     }
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     return () => {
+      narrow.removeEventListener("change", close);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
     };
@@ -99,7 +112,7 @@ function Header({ path }) {
               .querySelector("[aria-expanded=true].navitem")
               ?.focus();
             set("");
-          } else {
+          } else if (mobile) {
             close();
             hamburger.current.focus();
           }
@@ -110,6 +123,14 @@ function Header({ path }) {
         <Brand />
         <nav
           id="primary"
+          onBlur={(e) => {
+            if (
+              !e.currentTarget.contains(e.relatedTarget) &&
+              e.relatedTarget &&
+              e.relatedTarget !== hamburger.current
+            )
+              close();
+          }}
           className={mobile ? "mainnav mobile" : "mainnav"}
           aria-label="Main navigation"
         >
@@ -120,19 +141,45 @@ function Header({ path }) {
               (name === "Events" && path.startsWith("/chemkriti")) ||
               (name === "Resources" && path.startsWith("/blogs/"));
             return sub ? (
-              <div key={url} className="dropdown">
+              <div
+                key={url}
+                className="dropdown"
+                onKeyDown={(e) => {
+                  if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+                  e.preventDefault();
+                  const group = e.currentTarget;
+                  const step = e.key === "ArrowDown" ? 1 : -1;
+                  set(name);
+                  requestAnimationFrame(() => {
+                    const links = Array.from(group.querySelectorAll(".sub a"));
+                    const current = links.indexOf(document.activeElement);
+                    const index =
+                      current === -1
+                        ? step === 1
+                          ? 0
+                          : links.length - 1
+                        : (current + step + links.length) % links.length;
+                    links[index]?.focus();
+                  });
+                }}
+              >
                 <button
                   className={"navitem " + (current ? "current" : "")}
                   aria-expanded={open === name}
+                  aria-controls={open === name ? "submenu-" + name : undefined}
                   onClick={() => set(open === name ? "" : name)}
                 >
                   {name}
                   <Icon name="chevron-down" size={15} />
                 </button>
                 {open === name && (
-                  <div className="sub">
+                  <div className="sub" id={"submenu-" + name}>
                     {Object.entries(sub).map(([label, to]) => (
-                      <Link key={to} to={to}>
+                      <Link
+                        key={to}
+                        to={to}
+                        aria-current={path === to ? "page" : undefined}
+                      >
                         {label}
                       </Link>
                     ))}
@@ -143,6 +190,7 @@ function Header({ path }) {
               <Link
                 className={"navitem " + (current ? "current" : "")}
                 key={url}
+                aria-current={current ? "page" : undefined}
                 to={url}
               >
                 {name}
@@ -176,6 +224,7 @@ function Header({ path }) {
           </button>
         </div>
       </div>
+      {path === "/" && <PlantNavigation />}
     </header>
   );
 }

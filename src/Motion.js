@@ -15,8 +15,11 @@ export function PageMotion() {
       (entries) => {
         let order = 0;
         for (const { target, isIntersecting } of entries) {
+          if (target.matches(".edition-feature")) {
+            target.classList.toggle("offscreen", !isIntersecting);
+            if (target.classList.contains("arrive")) continue;
+          } else if (isIntersecting) observer.unobserve(target);
           if (!isIntersecting) continue;
-          observer.unobserve(target);
           if (target.matches(":focus-within")) continue;
           target.style.setProperty("--delay", Math.min(order++, 3) * 45 + "ms");
           target.classList.add("arrive");
@@ -25,7 +28,7 @@ export function PageMotion() {
       { rootMargin: "0px 0px 20px" },
     );
     const targets = document.querySelectorAll(
-      "main :is(.tiles > .card, .tile, .portraits > .card, .heading, .joinbox, .metrics > a, form.card, .section > .split, .batch > h2)",
+      "main :is(.tiles > .card, .tile, .portraits > .card, .heading, .joinbox, .metrics > a, form.card, .section > .split, .batch > h2, .edition-feature, .society-story .split, .edition-index, .lab)",
     );
     targets.forEach((node) => observer.observe(node));
     return () => {
@@ -33,7 +36,7 @@ export function PageMotion() {
       targets.forEach((node) => node.classList.remove("arrive"));
     };
   }, [pathname]);
-  return null;
+  return <div className="route-flash" key={pathname} aria-hidden="true" />;
 }
 
 // Leave vertical page scrolling and pinch zoom to the browser. Once enlarged,

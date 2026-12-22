@@ -250,7 +250,12 @@ export default function Resources({ page }) {
         }[page] ||
           "Search placement experiences, alumni interviews and engineering infographics."}
       </Intro>
-      <section className="wrap section resource-index">
+      <section
+        className={
+          "wrap section resource-index" +
+          (all || page === "chemeinsider" ? " lab-notes" : "")
+        }
+      >
         {!all && <Tabs items={sections} active={"/" + page} />}
         {page === "chemeinsider" && !q && <Equipment />}
         {all && (

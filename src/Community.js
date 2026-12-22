@@ -12,11 +12,13 @@ import {
   email,
   socials,
 } from "./ui";
-import { JoinBanner, Stats } from "./Home";
+import Membership from "./Membership";
+import { Stats } from "./Home";
 import { instant, recruitmentOpen } from "./Upcoming";
 import updates from "./data/updates.json";
 import video from "./assets/Logovid.mp4";
 const { recruitment } = updates;
+const album = [8, 9, 4, 5, 3, 0, 6, 7, 1, 2].map((index) => gallery[index]);
 function About() {
   return (
     <>
@@ -97,7 +99,7 @@ function About() {
           </div>
         </div>
       </section>
-      <JoinBanner />
+      <Membership />
     </>
   );
 }
@@ -198,15 +200,11 @@ export default function Community({ page }) {
         <Intro title="Life at ChESS" label="Gallery">
           Campus evenings, department celebrations and shared milestones.
         </Intro>
-        <section className="wrap section">
+        <section className="wrap section album">
           <Heading title="Department celebrations" />
-          <Gallery
-            items={[gallery[8], gallery[9], gallery[4], gallery[5], gallery[3]]}
-          />
+          <Gallery items={album.slice(0, 5)} album={album} />
           <Heading title="Student life" />
-          <Gallery
-            items={[gallery[0], gallery[6], gallery[7], gallery[1], gallery[2]]}
-          />
+          <Gallery items={album.slice(5)} album={album} />
           <Heading title="ChESS introduction" />
           <p>
             <a
@@ -230,22 +228,8 @@ export default function Community({ page }) {
   if (page === "join")
     return (
       <>
-        <Intro
-          label={open ? "Applications open" : "Applications closed"}
-          title="Join ChESS"
-        >
-          {!open && (
-            <>
-              <a className="textlink" href={socials.Instagram}>
-                Follow ChESS on Instagram for intake dates ↗
-              </a>
-              <br />
-            </>
-          )}
-          From organising ChemKriti to designing infographics, there are many
-          ways to contribute.
-        </Intro>
-        <section className="wrap section split top">
+        <Membership page />
+        <section id="intake" className="wrap section compact split top">
           <div>
             <Heading label="Student membership" title="How to join" />
             <p>

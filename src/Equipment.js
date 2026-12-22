@@ -12,7 +12,7 @@ export default function Equipment() {
   const others = topics.filter((t) => !primary.includes(t));
   const items = [...primary, ...others].map((t) => [t.image, t.title]);
   return (
-    <div className="equipment card pad">
+    <div className="equipment card pad notebook-tools">
       <h3>Explore the equipment</h3>
       <p>Select a symbol to open its illustrated guide.</p>
       <div>
