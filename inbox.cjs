@@ -1,3 +1,4 @@
+const contactTopics = require("./src/data/contactTopics.json");
 const path = require("path");
 const fs = require("fs/promises");
 const express = require("express");
@@ -15,7 +16,8 @@ module.exports = function setup(app) {
     const valid = (s, max) =>
       typeof s === "string" && s.trim() && s.length <= max;
     if (
-      !["Contact", "Newsletter", "Recruitment", "Mentorship"].includes(topic) ||
+      typeof topic !== "string" ||
+      (topic !== "Newsletter" && !Object.hasOwn(contactTopics, topic)) ||
       !valid(email, 254) ||
       !/^\S+@[^@\s]+\.[^@\s]+$/.test(email) ||
       (topic !== "Newsletter" && (!valid(name, 100) || !valid(message, 2500)))

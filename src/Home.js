@@ -149,8 +149,8 @@ export function Stats() {
         {[
           [members.length, "Team members", "/member"],
           [alumni.length, "Alumni", "/alumni"],
-          ["12+", "Webinars", "/events"],
-          ["3+", "Courses", "/about"],
+          ["12+", "Webinars", "/more?q=webinar"],
+          ["3+", "Courses", "/about#courses"],
         ].map(([value, label, to], index) => (
           <Link to={to} key={label} aria-label={value + " " + label}>
             <Instrument index={index} />
@@ -204,7 +204,7 @@ export default function Home() {
                 "Teachers’ Day",
                 "Campus life",
                 "Teachersdaypic.JPG",
-                "/gallery",
+                "/gallery#celebrations",
               ],
             ].map(([title, tag, file, to]) => (
               <Link className="card" key={title} to={to}>

@@ -7,6 +7,7 @@ import {
   Photo,
   Icon,
   useFilter,
+  ResultStatus,
   slug,
   Action,
 } from "./ui";
@@ -14,6 +15,61 @@ import members from "./data/member.json";
 import alumni from "./data/alumni.json";
 import faculty from "./data/faculty.json";
 import stories from "./data/stories.json";
+import talks from "./data/talks.json";
+const byAuthor = new Map(stories.map((s) => [s.name, s]));
+const byGuest = new Map(talks.map((t) => [t.guest, t]));
+const leads = [
+  "President",
+  "Vice President",
+  "General Secretary",
+  "Event Head",
+];
+const facultyRank = (p) =>
+  p.role.toLowerCase().includes("assistant professor")
+    ? "Assistant Professor"
+    : p.role.split(" · ")[0];
+const personId = (p, page) =>
+  slug(p.name) + (page === "alumni" ? "-" + p.group : "");
+function AlumniWork({ person }) {
+  const story = byAuthor.get(person.name),
+    talk = byGuest.get(person.name);
+  if (!story && !talk) return null;
+  const remember = () =>
+    window.history.replaceState(
+      {
+        ...window.history.state,
+        usr: {
+          ...window.history.state?.usr,
+          returnTo: personId(person, "alumni"),
+        },
+      },
+      "",
+    );
+  return (
+    <div className="alumni-work">
+      {story && (
+        <Link
+          className="textlink"
+          onClick={remember}
+          to={"/blogs/" + slug(person.name)}
+        >
+          <span>Placement story ↗</span>
+          {story.company}
+        </Link>
+      )}
+      {talk && (
+        <Link
+          className="textlink"
+          onClick={remember}
+          to={"/achatwithchess?q=" + encodeURIComponent(talk.guest)}
+        >
+          <span>Interview ↗</span>
+          {talk.company}
+        </Link>
+      )}
+    </div>
+  );
+}
 const sections = {
   "/member": "Our team",
   "/faculty": "Faculty",
@@ -37,17 +93,25 @@ export default function People({ page }) {
     alumni: [...alumni].sort((a, b) => b.group - a.group),
   }[page];
   const groups = [...new Set(people.map((p) => p.group))];
+  const isFaculty = page === "faculty";
+  const isAlumni = page === "alumni";
   const { bar, group, matches, q } = useFilter(
-    groups,
-    page === "alumni" ? "Search name, role or company" : "Search name or role",
+    isFaculty ? faculty.map(facultyRank) : groups,
+    page === "alumni" ? "Name, role or company" : "Name or role",
+    isFaculty ? "designations" : "batches",
   );
-  const story = (p) =>
-    page === "alumni" && stories.find((x) => slug(x.name) === slug(p.name));
   const results = people.filter(
     (p) =>
-      (!group || p.group === group) &&
+      (!group || (isFaculty ? facultyRank(p) : p.group) === group) &&
       matches(
-        [p.name, p.role, p.group, p.company, story(p)?.company].join(" "),
+        [
+          p.name,
+          p.role,
+          p.group,
+          p.company,
+          isAlumni ? byAuthor.get(p.name)?.company : "",
+          isAlumni ? byGuest.get(p.name)?.company : "",
+        ].join(" "),
       ),
   );
   return (
@@ -64,46 +128,50 @@ export default function People({ page }) {
       </Intro>
       <section className="wrap section" ref={directory}>
         <Tabs items={sections} active={"/" + page} />
+        {isAlumni && (
+          <div className="alumni-band">
+            <strong>
+              {alumni.length} alumni · {groups.length} batches
+            </strong>
+            <Link to="/contact?topic=Mentorship#message">
+              Offer mentorship ↗
+            </Link>
+            <Link to="/contact?topic=Correction#message">
+              Update a profile ↗
+            </Link>
+          </div>
+        )}
         <div className="directory-tools">{bar}</div>
         {page === "faculty" && (
-          <p>
+          <p className="faculty-source">
             <a
               className="textlink"
               href="https://nitdgp.ac.in/department/chemical-engineering/faculty-4"
             >
               Official faculty directory ↗
             </a>
-            <br />
             Directory checked 22 December 2026
           </p>
         )}
         {page === "member" && !q && !group && (
           <nav className="lead-list" aria-label="Committee leads">
             {members
-              .filter((p) =>
-                [
-                  "President",
-                  "Vice President",
-                  "General Secretary",
-                  "Event Head",
-                ].includes(p.role),
-              )
+              .filter((p) => leads.includes(p.role))
               .map((p) => (
                 <a key={p.name} href={"#person-" + slug(p.name)}>
+                  <Photo file={p.thumbnail || p.image} alt="" />
                   <small>{p.role}</small>
                   <strong>{p.name} ↘</strong>
                 </a>
               ))}
           </nav>
         )}
-        {!results.length && (
-          <p>No matching people. Try a different name or batch.</p>
-        )}
+        {(q || group) && <ResultStatus count={results.length} />}
         {groups.map((g) => {
           const rows = results.filter((p) => p.group === g);
           const collapsible = page === "alumni" && !q && !group;
           const returning = rows.some(
-            (p) => slug(p.name) === saved.state?.returnTo,
+            (p) => personId(p, page) === saved.state?.returnTo,
           );
           const visible =
             !collapsible || (expanded[g] ?? (g === groups[0] || returning));
@@ -138,14 +206,23 @@ export default function People({ page }) {
                 <div className="portraits">
                   {rows.map((p) => (
                     <article
-                      id={"person-" + slug(p.name)}
-                      data-person={slug(p.name)}
+                      id={"person-" + personId(p, page)}
+                      data-person={personId(p, page)}
                       key={p.name}
-                      className={page === "member" ? "card team-id" : "card"}
+                      className={
+                        page === "member"
+                          ? "card team-id"
+                          : isFaculty
+                            ? "card faculty-id"
+                            : "card alumni-id"
+                      }
                     >
                       {page === "member" && (
                         <div className="id-head">
-                          <span>ChESS</span> 2026–27
+                          <span>
+                            {leads.includes(p.role) ? "ChESS · Lead" : "ChESS"}
+                          </span>{" "}
+                          2026–27
                         </div>
                       )}
                       <button
@@ -164,7 +241,7 @@ export default function People({ page }) {
                       </button>
                       <div className="pad">
                         <h3>{p.name}</h3>
-                        <p>{p.role}</p>
+                        <p className="profile-role">{p.role}</p>
                         {page === "member" && (
                           <div className="id-foot">
                             <span>Chemical Engineering</span>
@@ -173,32 +250,12 @@ export default function People({ page }) {
                               : p.group}
                           </div>
                         )}
-                        {story(p) && (
-                          <Link
-                            className="textlink"
-                            onClick={() =>
-                              window.history.replaceState(
-                                {
-                                  ...window.history.state,
-                                  usr: {
-                                    ...window.history.state?.usr,
-                                    returnTo: slug(p.name),
-                                  },
-                                },
-                                "",
-                              )
-                            }
-                            to={"/blogs/" + slug(p.name)}
-                          >
-                            {story(p).company}{" "}
-                            <Icon name="arrow-up-right" size={15} />
-                          </Link>
-                        )}
+                        {isAlumni && <AlumniWork person={p} />}
                         {p.company && <p>{p.company}</p>}
                         {p.profile && <a href={p.profile}>Profile ↗</a>}
                         {p.email && (
                           <details>
-                            <summary>Contact</summary>
+                            <summary>Contact details</summary>
                             <a href={"mailto:" + p.email}>{p.email}</a>
                             <a href={"tel:" + p.phone}>{p.phone}</a>
                           </details>

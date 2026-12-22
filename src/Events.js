@@ -1,6 +1,16 @@
 import { EditionIndex, FestivalRecap, themes } from "./Festival";
 import { useState } from "react";
-import { Photo, Viewer, Tabs, Heading, Intro, Icon, useFilter } from "./ui";
+import { Link } from "react-router-dom";
+import {
+  Photo,
+  Viewer,
+  Tabs,
+  Heading,
+  Intro,
+  Icon,
+  useFilter,
+  ResultStatus,
+} from "./ui";
 import archive from "./data/events.json";
 import { Upcoming } from "./Upcoming";
 const tabs = {
@@ -8,13 +18,13 @@ const tabs = {
   "/chemkriti": "ChemKriti",
   "/more": "Workshops & more",
 };
+const categories = [
+  "Careers & placements",
+  "Workshops & technical activities",
+  "Department celebrations",
+  "Outreach",
+];
 function WorkshopArchive({ items }) {
-  const categories = [
-    "Careers & placements",
-    "Workshops & technical activities",
-    "Department celebrations",
-    "Outreach",
-  ];
   return categories.map((category) => {
     const entries = items.filter((item) => item.category === category);
     return entries.length ? (
@@ -29,38 +39,41 @@ export function Posters({ items }) {
   const [index, set] = useState(null);
   return (
     <div className="tiles posters">
-      {items.map(({ title, body, image, description, date, category }, i) => (
-        <article key={title} className="card">
-          {category && (
-            <div className="poster-heading">
-              <h3>{title}</h3>
-              {date && <small>{date}</small>}
-            </div>
-          )}
-          <button
-            className="poster"
-            aria-label={"Enlarge " + title}
-            onClick={() => set(i)}
-          >
-            <Photo file={image} alt={title} />
-            <span>
-              <Icon name="expand" />
-            </span>
-          </button>
-          <div className="pad">
-            {!category && <h3>{title}</h3>}
-            {description && <p>{description}</p>}
-            {body.length > 190 ? (
-              <details>
-                <summary>Read description</summary>
-                <p>{body}</p>
-              </details>
-            ) : (
-              <p>{body}</p>
+      {items.map(
+        ({ title, body, image, description, date, category, subject }, i) => (
+          <article key={title} className="card">
+            {category && (
+              <div className="poster-heading">
+                <h3>{title}</h3>
+                {date && <small>{date}</small>}
+              </div>
             )}
-          </div>
-        </article>
-      ))}
+            <button
+              className="poster"
+              aria-label={"Enlarge " + title}
+              onClick={() => set(i)}
+            >
+              <Photo file={image} alt={title} />
+              <span>
+                <Icon name="expand" />
+              </span>
+            </button>
+            <div className="pad">
+              {subject && <span className="guide-subject">{subject}</span>}
+              {!category && <h3>{title}</h3>}
+              {description && <p>{description}</p>}
+              {body.length > 190 ? (
+                <details>
+                  <summary>Read description</summary>
+                  <p>{body}</p>
+                </details>
+              ) : (
+                <p>{body}</p>
+              )}
+            </div>
+          </article>
+        ),
+      )}
       {index !== null && (
         <Viewer
           items={items.map((x) => [x.image, x.title])}
@@ -72,8 +85,62 @@ export function Posters({ items }) {
     </div>
   );
 }
+function ArchiveSearch({ filters }) {
+  const { bar, q, group, matches } = filters;
+  const results = archive
+    .map((edition) => {
+      const festival = edition.id !== "more";
+      const title = festival ? "ChemKriti " + edition.id : "Workshops & more";
+      const url = festival ? "/chemkriti" + edition.id : "/more";
+      const items = edition.items.filter(
+        (item) =>
+          (!group || group === (festival ? "ChemKriti" : item.category)) &&
+          matches(
+            [title, item.title, item.body, item.date, item.category].join(" "),
+          ),
+      );
+      return { title, url, items };
+    })
+    .filter((section) => section.items.length);
+  return (
+    <section className="archive-search" aria-labelledby="archive-title">
+      <h2 id="archive-title">Find a past event</h2>
+      {bar}
+      {q || group ? (
+        <>
+          <ResultStatus
+            count={results.reduce((n, r) => n + r.items.length, 0)}
+            noun="event"
+          />
+          {results.map(({ title, url, items }) => (
+            <section key={url} className="archive-results">
+              <Heading title={title} to={url} link="View all" />
+              <Posters items={items} />
+            </section>
+          ))}
+        </>
+      ) : (
+        <nav aria-label="Browse the archive" className="archive-links">
+          {results.map(({ title, url, items }) => (
+            <Link key={url} to={url}>
+              {title}
+              <span>{items.length}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+    </section>
+  );
+}
 export default function Events({ page }) {
-  const { bar, matches } = useFilter([], "Search the archive");
+  const index = page === "events";
+  const filters = useFilter(
+    index ? ["ChemKriti", ...categories] : page === "more" ? categories : [],
+    index ? "Search past events" : "Search the archive",
+    "categories",
+  );
+  const { bar, matches, group, q } = filters;
+  const searching = index && (q || group);
   const edition = archive.find((e) => e.id === page.replace("chemkriti", ""));
   const fest = page.startsWith("chemkriti");
   const intro =
@@ -82,8 +149,10 @@ export default function Events({ page }) {
       : page === "more"
         ? "Workshops & more"
         : "ChemKriti " + (edition?.id || "");
-  const items = edition?.items.filter((x) =>
-    matches([x.title, x.body, x.date, x.category].join(" ")),
+  const items = edition?.items.filter(
+    (x) =>
+      (!group || x.category === group) &&
+      matches([x.title, x.body, x.date, x.category].join(" ")),
   );
   return (
     <>
@@ -94,12 +163,12 @@ export default function Events({ page }) {
             ? "Original announcements from past events. Registration has closed."
             : "Find the next session or revisit competitions, talks and workshops."}
       </Intro>
-      <section className="wrap section">
+      <section className="wrap section event-index">
         <Tabs items={tabs} active={fest ? "/chemkriti" : "/" + page} />
         {!edition && (
           <>
             <Upcoming festival={fest} />
-            <Heading title={fest ? "Festival editions" : "Event highlights"} />
+            {index && <ArchiveSearch filters={filters} />}
           </>
         )}
         {fest && edition && (
@@ -109,11 +178,13 @@ export default function Events({ page }) {
               "/chemkriti2022": "2022",
               "/chemkriti2021": "2021",
             }}
+            label="Festival editions"
             active={"/" + page}
           />
         )}
-        {!edition ? (
+        {!edition && !searching && (
           <>
+            <Heading title={fest ? "Festival editions" : "Event highlights"} />
             <EditionIndex />
             <Upcoming past festival={fest} />
             {!fest && (
@@ -127,7 +198,8 @@ export default function Events({ page }) {
               </>
             )}
           </>
-        ) : (
+        )}
+        {edition && (
           <>
             {fest && (
               <>
@@ -191,15 +263,13 @@ export default function Events({ page }) {
               </>
             )}
             {bar}
-            {items.length ? (
-              fest ? (
+            {(q || group) && <ResultStatus count={items.length} noun="event" />}
+            {items.length > 0 &&
+              (fest ? (
                 <Posters items={items} />
               ) : (
                 <WorkshopArchive items={items} />
-              )
-            ) : (
-              <p>No matching events.</p>
-            )}
+              ))}
           </>
         )}
       </section>

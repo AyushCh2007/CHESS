@@ -83,5 +83,23 @@ test("inbox rejects invalid requests and stores valid requests outside the publi
   };
   assert.equal((await submit(message)).status, 201);
   assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).message, "A talk");
+  for (const topic of [
+    "Correction",
+    "Collaboration",
+    "Recruitment",
+    "Contact",
+  ]) {
+    assert.equal((await submit({ ...message, topic })).status, 201);
+  }
+  assert.equal((await submit({ ...message, topic: "Unknown" })).status, 400);
+  const records = fs
+    .readFileSync(file, "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  assert.deepEqual(
+    records.map((row) => row.topic),
+    ["Mentorship", "Correction", "Collaboration", "Recruitment", "Contact"],
+  );
   assert.equal((await fetch(url)).status, 404);
 });

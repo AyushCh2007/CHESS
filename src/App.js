@@ -1,6 +1,13 @@
 import { PageMotion } from "./Motion";
 import pages from "./data/pages.json";
-import { lazy, Suspense, useEffect, useState, useRef } from "react";
+import {
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  useEffect,
+  useState,
+  useRef,
+} from "react";
 import {
   BrowserRouter,
   Link,
@@ -19,6 +26,8 @@ import "./Engineering.css";
 import "./Showcase.css";
 import "./Plant.css";
 import "./Finishing.css";
+import "./Navigation.css";
+import "./CommunityDesign.css";
 import PlantNavigation from "./PlantNavigation";
 const People = lazy(() => import("./People"));
 const Events = lazy(() => import("./Events"));
@@ -197,8 +206,16 @@ function Header({ path }) {
               </Link>
             );
           })}
+          <div className="menu-socials">
+            {Object.entries(socials).map(([name, url]) => (
+              <a key={url} href={url}>
+                {name} ↗
+              </a>
+            ))}
+          </div>
         </nav>
         <div className="tools">
+          <BackToTop />
           <button
             className="round theme"
             aria-label={dark ? "Light mode" : "Dark mode"}
@@ -207,7 +224,12 @@ function Header({ path }) {
             <Icon name={dark ? "sun" : "moon"} size={19} />
           </button>
           <Action to="/join" icon="arrow-up-right">
-            {recruitmentOpen() ? "Apply to ChESS" : "Membership"}
+            <span className="join-wide">
+              {recruitmentOpen() ? "Apply to ChESS" : "Membership"}
+            </span>
+            <span className="join-short">
+              {recruitmentOpen() ? "Apply" : "Join"}
+            </span>
           </Action>
           <button
             className="round hamburger"
@@ -284,13 +306,51 @@ function Footer() {
     </footer>
   );
 }
+function BackToTop() {
+  const [visible, show] = useState(false);
+  useEffect(() => {
+    function check() {
+      show(window.scrollY > window.innerHeight);
+    }
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+  return (
+    visible && (
+      <button
+        className="back-top"
+        aria-label="Back to top"
+        title="Back to top"
+        onClick={() => {
+          document
+            .querySelector("header .brand")
+            ?.focus({ preventScroll: true });
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "instant"
+              : "smooth",
+          });
+        }}
+      >
+        <Icon name="arrow-left" size={22} />
+      </button>
+    )
+  );
+}
 function Site() {
   const navigationType = useNavigationType();
   const previousPath = useRef();
   const { pathname } = useLocation(),
     path = pathname.toLowerCase().replace(/\/$/, "") || "/",
     section = path.split("/")[1] || "home";
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (previousPath.current === path) return;
     previousPath.current = path;
     if (navigationType !== "POP") window.scrollTo(0, 0);
@@ -317,8 +377,9 @@ function Site() {
       <main id="main" tabIndex={-1}>
         <Suspense
           fallback={
-            <p className="wrap section" role="status">
-              <span className="loading-dial" aria-hidden="true" /> Loading…
+            <p className="wrap section route-loading" role="status">
+              <span className="loading-dial" aria-hidden="true" /> Loading{" "}
+              {pages[section]?.[0] || "page"}…
             </p>
           }
         >

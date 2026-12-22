@@ -1,5 +1,7 @@
 import { Timeline } from "./Festival";
-import { gallery } from "./ui";
+import { gallery, media } from "./ui";
+import { EquipmentSymbol } from "./ProcessDiagram";
+import contactTopics from "./data/contactTopics.json";
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
@@ -18,7 +20,22 @@ import { instant, recruitmentOpen } from "./Upcoming";
 import updates from "./data/updates.json";
 import video from "./assets/Logovid.mp4";
 const { recruitment } = updates;
-const album = [8, 9, 4, 5, 3, 0, 6, 7, 1, 2].map((index) => gallery[index]);
+const captions = [
+  "ChemKriti 2022 inauguration · Music on stage",
+  "ChemKriti 2022 ceremony · Opening remarks",
+  "Lighting the inaugural lamp",
+  "Department freshers’ meet · On stage",
+  "Teachers’ Day · Department gathering",
+  "An evening on campus · After sunset",
+  "Student celebrations · A group portrait",
+  "ChESS gathering · Catching up indoors",
+  "The ChESS team · Campus group photo",
+  "Inside a ChESS session · Lecture hall",
+];
+const album = [8, 9, 4, 5, 3, 0, 6, 7, 1, 2].map((index, i) => [
+  gallery[index][0],
+  captions[i],
+]);
 function About() {
   return (
     <>
@@ -27,7 +44,7 @@ function About() {
       </Intro>
       <section className="wrap section split">
         <div>
-          <h2>Student-led since 2020</h2>
+          <h2 id="founding">Student-led since 2020</h2>
           <p>
             ChESS is an independent society run by Chemical Engineering students
             at NIT Durgapur. We bring students, faculty and alumni together
@@ -63,8 +80,13 @@ function About() {
               "Courses",
               "Develop technical skills through specialised courses and training programmes.",
             ],
-          ].map(([title, desc]) => (
-            <div key={title}>
+          ].map(([title, desc], i) => (
+            <div
+              className="benefit"
+              key={title}
+              id={title === "Courses" ? "courses" : undefined}
+            >
+              <EquipmentSymbol index={i} />
               <h3>{title}</h3>
               <p>{desc}</p>
             </div>
@@ -75,7 +97,7 @@ function About() {
           alt="Illustration of students working together"
         />
       </section>
-      <section className="tint">
+      <section className="tint department-note">
         <div className="wrap section">
           <Heading
             label="Department archive · Undated message"
@@ -103,7 +125,8 @@ function About() {
     </>
   );
 }
-function Form({ topic }) {
+function Form({ topic: initial, choose = false }) {
+  const [topic, setTopic] = useState(initial);
   const [status, set] = useState("");
   const signup = topic === "Newsletter";
   async function submit(e) {
@@ -133,12 +156,29 @@ function Form({ topic }) {
       <h3>
         {signup
           ? "Email updates"
-          : topic === "Recruitment"
-            ? "Ask about joining"
-            : topic === "Mentorship"
-              ? "Offer mentorship"
-              : "Send a message"}
+          : topic === "Contact"
+            ? "Send a message"
+            : contactTopics[topic]}
       </h3>
+      {choose && (
+        <label>
+          Enquiry topic
+          <select
+            value={topic}
+            disabled={status === "Saving…"}
+            onChange={(e) => {
+              setTopic(e.target.value);
+              set("");
+            }}
+          >
+            {Object.entries(contactTopics).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {!signup && (
         <label>
           Your name
@@ -166,7 +206,13 @@ function Form({ topic }) {
             placeholder={
               topic === "Recruitment"
                 ? "Tell us your programme, year and interests."
-                : ""
+                : topic === "Correction"
+                  ? "Include the name, batch and details to correct."
+                  : topic === "Collaboration"
+                    ? "Tell us about your organisation and idea."
+                    : topic === "Mentorship"
+                      ? "What would you like to share with students?"
+                      : ""
             }
           />
         </label>
@@ -174,7 +220,7 @@ function Form({ topic }) {
       <p>
         {signup
           ? "Request ChESS event and recruitment news. Email us to unsubscribe."
-          : "The student committee receives your enquiry in the ChESS inbox."}
+          : "The student committee receives your name, email and message in the ChESS inbox. Please leave out sensitive details."}
       </p>
       <Action disabled={status === "Saving…"} icon="send">
         {signup
@@ -183,14 +229,29 @@ function Form({ topic }) {
             ? "Send membership enquiry"
             : "Send message"}
       </Action>
-      <p role="status">{status}</p>
+      <p className="form-feedback" role="status">
+        {status}
+      </p>
     </form>
   );
 }
 export default function Community({ page }) {
   const { search, hash } = useLocation();
+  const requested = new URLSearchParams(search).get("topic");
+  const topic = Object.hasOwn(contactTopics, requested) ? requested : "Contact";
   useEffect(() => {
-    if (hash === "#updates" || hash === "#message")
+    if (
+      [
+        "#updates",
+        "#message",
+        "#courses",
+        "#intake",
+        "#celebrations",
+        "#student-life",
+        "#video",
+        "#founding",
+      ].includes(hash)
+    )
       document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
   if (page === "about") return <About />;
@@ -201,11 +262,32 @@ export default function Community({ page }) {
           Campus evenings, department celebrations and shared milestones.
         </Intro>
         <section className="wrap section album">
-          <Heading title="Department celebrations" />
+          <nav className="jump-links" aria-label="Gallery albums">
+            <a href="#celebrations">Celebrations ↓</a>
+            <a href="#student-life">Student life ↓</a>
+            <a href="#video">Video ↓</a>
+          </nav>
+          <div id="celebrations">
+            <Heading
+              label="Album 01 · 5 photos"
+              title="Department celebrations"
+              to="/chemkriti2022"
+              link="ChemKriti 2022"
+            />
+          </div>
           <Gallery items={album.slice(0, 5)} album={album} />
-          <Heading title="Student life" />
+          <div id="student-life">
+            <Heading
+              label="Album 02 · 5 photos"
+              title="Student life"
+              to="/member"
+              link="Meet the team"
+            />
+          </div>
           <Gallery items={album.slice(5)} album={album} />
-          <Heading title="ChESS introduction" />
+          <div id="video">
+            <Heading title="ChESS introduction" />
+          </div>
           <p>
             <a
               className="textlink"
@@ -219,6 +301,7 @@ export default function Community({ page }) {
             playsInline
             preload="none"
             aria-label="Animated ChESS emblem"
+            poster={media("LOGO.png")}
             src={video}
           />
         </section>
@@ -293,8 +376,9 @@ export default function Community({ page }) {
         <a href="#message">Send a message ↓</a>
         <a href="#updates">Get event updates ↓</a>
       </nav>
-      <section className="wrap section split top">
-        <div>
+      <section className="wrap section split top contact-layout">
+        <div className="contact-address">
+          <EquipmentSymbol index={2} />
           <h2>Get in touch</h2>
           <p>
             <Icon name="map-pin" /> Department of Chemical Engineering
@@ -316,9 +400,7 @@ export default function Community({ page }) {
           </div>
         </div>
         <div id="message">
-          <Form
-            topic={search.includes("Mentorship") ? "Mentorship" : "Contact"}
-          />
+          <Form key={topic} topic={topic} choose />
         </div>
       </section>
       <section id="updates" className="wrap section compact">

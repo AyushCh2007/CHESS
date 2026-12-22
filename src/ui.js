@@ -348,22 +348,32 @@ export const slug = (s) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/-$/, "");
-export function useFilter(options = [], placeholder = "Search") {
+export function useFilter(
+  options = [],
+  placeholder = "Search",
+  filterLabel = "companies",
+) {
   const [params, set] = useSearchParams();
+  const choices = [...new Set(options.filter(Boolean))];
   const q = params.get("q") || "",
-    group = params.get("group") || "";
+    group = choices.includes(params.get("group")) ? params.get("group") : "";
   function update(key, val) {
     const next = new URLSearchParams(params);
     val ? next.set(key, val) : next.delete(key);
     set(next, { replace: true });
   }
-  const choices = [...new Set(options.filter(Boolean))];
+  function clear() {
+    const next = new URLSearchParams(params);
+    next.delete("q");
+    next.delete("group");
+    set(next, { replace: true });
+  }
   return {
     q,
     group,
     matches: (str) => str.toLowerCase().includes(q.toLowerCase().trim()),
     bar: (
-      <div className="filters">
+      <div className="filters" role="search">
         <label>
           <Icon name="search" />
           <input
@@ -376,26 +386,18 @@ export function useFilter(options = [], placeholder = "Search") {
         </label>
         {choices.length > 0 && (
           <select
-            aria-label="Filter results"
+            aria-label={"Filter by " + filterLabel}
             value={group}
             onChange={(e) => update("group", e.target.value)}
           >
-            <option value="">
-              All{" "}
-              {choices.every((c) => /^\d{4}$/.test(c) || c.includes("M.Tech"))
-                ? "batches"
-                : "companies"}
-            </option>
+            <option value="">All {filterLabel}</option>
             {choices.map((o) => (
               <option key={o}>{o}</option>
             ))}
           </select>
         )}
         {(q || group) && (
-          <button
-            className="textlink"
-            onClick={() => set({}, { replace: true })}
-          >
+          <button className="textlink" onClick={clear}>
             Clear
           </button>
         )}
@@ -403,9 +405,18 @@ export function useFilter(options = [], placeholder = "Search") {
     ),
   };
 }
-export function Tabs({ items, active }) {
+export function ResultStatus({ count, noun = "result" }) {
   return (
-    <nav className="tabs" aria-label="Section">
+    <p role="status" className={count ? "result-count" : "result-empty"}>
+      {count
+        ? count + " " + noun + (count === 1 ? "" : "s")
+        : "No matches. Try a shorter search or clear the filters."}
+    </p>
+  );
+}
+export function Tabs({ items, active, label = "Section" }) {
+  return (
+    <nav className="tabs" aria-label={label}>
       {Object.entries(items).map(([url, label]) => (
         <Link
           key={url}

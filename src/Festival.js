@@ -123,7 +123,7 @@ export function EditionIndex() {
 }
 export function Timeline() {
   const entries = [
-    ["2020", "ChESS founded", "/about"],
+    ["2020", "ChESS founded", "/about#founding"],
     ...festivals
       .slice()
       .reverse()
